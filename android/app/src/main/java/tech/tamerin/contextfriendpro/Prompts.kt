@@ -17,6 +17,11 @@ enum class MeetingTemplate(val id: String, val guidance: String) {
         "This is a school counselling conversation. Note concerns and agreed next steps neutrally and briefly. " +
             "Do not interpret feelings or add assessments that were not said."),
     STAFF("staff", "This is a staff or team meeting at a school. Note topics, decisions and action items."),
+    /** A lesson recorded in class; the summary is written for the pupils, so it names no pupil. */
+    LESSON("lesson",
+        "This is a lesson recorded in class. Write a summary for the pupils, including those who missed it: the topics taught, " +
+            "key ideas and definitions as the teacher explained them, and examples worked through. Put homework and tasks in actions, " +
+            "with a due date only if one was said. Never name pupils or say which pupil asked or answered what; refer to the teacher as the teacher."),
     MEDICAL("medical",
         "This is a consultation between a clinician and a patient. Note reported symptoms, what was explained and agreed next steps " +
             "as stated. Never add a diagnosis, treatment or medical advice that was not said."),
@@ -26,7 +31,7 @@ enum class MeetingTemplate(val id: String, val guidance: String) {
 
     companion object {
         fun of(id: String?) = entries.firstOrNull { it.id == id } ?: GENERAL
-        val SCHOOL = listOf(PARENT_TEACHER, SUPPORT_PLAN, COUNSELLING, STAFF, GENERAL)
+        val SCHOOL = listOf(PARENT_TEACHER, SUPPORT_PLAN, COUNSELLING, STAFF, LESSON, GENERAL)
     }
 }
 

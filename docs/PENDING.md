@@ -36,7 +36,7 @@ Status: **Saturday 28 November 2026, 13:30 Berlin time.** The day-by-day plan an
 
 ## Agent, release and submission
 
-- ~~Signed release APK as a GitHub Release with checksums~~ 1.0.0 candidate 1 published 28 Nov; final after the device test.
+- ~~Signed release APK as a GitHub Release with checksums~~ 1.0.0 candidate 1 published 28 Nov, candidate 2 (Lesson format) the same day; final after the device test.
 - ~~Landing page~~ live on GitHub Pages 28 Nov.
 - Read back the Firestore TTL as ACTIVE; decide App Check enforcement for Firestore.
 - Final scan of the history for keys, tokens and real names.

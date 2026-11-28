@@ -15,7 +15,7 @@ android {
         applicationId = "com.tamerintech.contextfriendpro"
         minSdk = 31
         targetSdk = 36
-        versionCode = 10
+        versionCode = 11
         versionName = "1.0.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         // Firebase options come from untracked local.properties, never from a committed google-services.json.

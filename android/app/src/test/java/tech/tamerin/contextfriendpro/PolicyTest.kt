@@ -100,4 +100,13 @@ class PolicyTest {
         assertTrue(!prompt.contains("Placeholders"))
         assertTrue(prompt.contains("parent-teacher conference"))
     }
+
+    @Test fun lessonSummariesAreWrittenForPupilsAndNameNoPupil() {
+        assertEquals(MeetingTemplate.LESSON, MeetingTemplate.of("lesson"))
+        assertTrue(MeetingTemplate.LESSON in MeetingTemplate.SCHOOL)
+        val prompt = Prompts.notes("en", MeetingTemplate.LESSON, Synthetic.meeting, redacted = false)
+        assertTrue(prompt.contains("summary for the pupils"))
+        assertTrue(prompt.contains("Never name pupils"))
+        assertTrue(prompt.contains("homework"))
+    }
 }

@@ -8,7 +8,8 @@ Hackathon work for #BuildHybridAI 2026. The first commit is disclosed pre-existi
 - **Judge access:** Play Integrity for App Check. The Play Console app is linked to the Cloud project, the
   release certificate is registered on the Firebase app, and App Check accepts APKs installed from outside
   Google Play on devices that meet device integrity (FIREBASE_SETUP.md §4).
-- **Release 1.0.0 candidate 1** on GitHub with checksums, signed with the upload key.
+- **Release 1.0.0 candidates 1 and 2** on GitHub with checksums, signed with the upload key; candidate 2
+  adds the Lesson format.
 - **Landing page** on GitHub Pages (`site/`), deployed by a workflow: download, how it works, the hybrid
   table, install steps, local AI guide. No external fonts, scripts, cookies or tracking.
 - **Animated splash** (Android 12+ splash API): the logo pops in, its sound bars move, the eyes blink.
@@ -19,6 +20,8 @@ Hackathon work for #BuildHybridAI 2026. The first commit is disclosed pre-existi
 - When Gemini Nano refuses, automatic mode writes the notes with the ContextFriend engine if it is
   installed; Meetings says which on-device engine is ready.
 - docs/NEXT_STEPS.md: the timeline to the submission and the device test script.
+- **Lesson format**: a teacher records a lesson and shares a summary with the pupils (topics, key ideas,
+  examples, homework). The prompt writes for the pupils and never names a pupil (1 new unit test, 98 in total).
 
 ## 2026-11-26
 

@@ -77,7 +77,7 @@ Based on the design review in [design/](design/README.md):
 
 - Play Integrity for App Check: Play Console linked to the Cloud project, release SHA-256 on the Firebase
   app, App Check accepts APKs from outside Play on devices that meet device integrity (read back).
-- Release 1.0.0 candidate 1 on GitHub: signed with the upload key, checksums; checked that the release APK
+- Release 1.0.0 candidate 2 on GitHub (adds the Lesson format to candidate 1): signed with the upload key, checksums; checked that the release APK
   carries the Play Integrity provider and no debug provider.
 - Landing page live: https://tamerintech.github.io/context-friend-pro-hybrid/ (GitHub Pages workflow).
 - Animated splash, three-step first-launch introduction, Local AI guide, readiness line on Meetings, the

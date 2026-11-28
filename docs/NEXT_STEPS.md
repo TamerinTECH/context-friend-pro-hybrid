@@ -7,7 +7,7 @@ Live now:
 
 - Landing page: **https://tamerintech.github.io/context-friend-pro-hybrid/**
 - APK: **https://github.com/TamerinTECH/context-friend-pro-hybrid/releases/latest** (1.0.0 release
-  candidate 1, signed with the upload key; App Check accepts it on real phones through Play Integrity)
+  candidate 2, signed with the upload key; App Check accepts it on real phones through Play Integrity)
 - Repository: https://github.com/TamerinTECH/context-friend-pro-hybrid
 
 ## Timeline
@@ -92,6 +92,9 @@ engine path judges will see most). Note **OK** or what went wrong for each step;
 
 15. **Settings → Language → Deutsch**, then **עברית**: the main screens read correctly; Hebrew is
     right-to-left.
+16. **Lesson** (optional, 5 minutes): **New recording** → Summary style **Lesson** → read a short explanation
+    (for example the water cycle) and give homework. Expected: a summary for pupils with the topic, key ideas
+    and the homework as a task, no pupil names; **Share summary → Another app** opens the share sheet.
 
 When you are done, send me the list, or plug in the Pixel and I check the logs and take the screenshots
 for the landing page and the README.
