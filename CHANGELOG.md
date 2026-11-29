@@ -3,6 +3,27 @@
 Hackathon work for #BuildHybridAI 2026. The first commit is disclosed pre-existing code
 (docs/PRE_EXISTING.md); everything listed here was built during the submission period.
 
+## 2026-11-29
+
+- **Phone test of the release build** (1.0.0 candidate 2, signed, on the Pixel 11 Pro): recording, notes in
+  the background, **cloud notes through App Check with Play Integrity**, **Gemini Nano with airplane mode on
+  and Wi-Fi off**, the encrypted link and the privacy log all work (docs/TEST_REPORT.md).
+- **Simple mode** (default) and **Advanced mode**: Simple shows only the recommended choices with larger
+  buttons; a new recording asks one question, "What are you recording?" (Parent–teacher, Lesson, Another
+  conversation), and uses the app language. Advanced (Settings) brings back summary styles, the spoken
+  language, the notes engine, models, voice recognition, storage, app lock, screen capture and nearby transfer.
+- **Splash scene** (replaces the animated logo): Android shows the logo, then a short classroom scene starts
+  from that same logo: the board drops in and writes itself, the teacher steps in, three pupils come up, the
+  phone with ContextFriend jumps in, listens and ticks off the notes, and the scene fades into the app (about
+  3.5 s). Cold start only; a tap skips it; left out when animations are turned off on the phone. Drawn in
+  Compose from one function of time (`Splash.kt`, 5 tests in `SplashTest.kt`); design reference
+  `docs/design/splash/preview.html`, concept B chosen by Ron from three.
+- Fixed: the setup screens chose the 3.3 GB ContextFriend engine before the Gemini Nano check had finished
+  (Nano is now checked first, and the screens say "checking for Gemini Nano" until it answers).
+- Fixed: Gemini Nano sometimes wrote the source ids into the text ("… constrained [s18]."); they now move to
+  the source links, so the notes and shared summaries read cleanly.
+- Version code 12; 106 unit tests (488 strings per language).
+
 ## 2026-11-28
 
 - **Judge access:** Play Integrity for App Check. The Play Console app is linked to the Cloud project, the

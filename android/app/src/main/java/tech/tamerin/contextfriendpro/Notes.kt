@@ -103,16 +103,32 @@ object Notes {
         return modelJson.decodeFromString(Summary.serializer(), text.substring(start, end + 1))
     }
 
+    private val INLINE_SOURCES = Regex("""\s*[\[(]\s*(?:sources?:?\s*)?(s\d+(?:\s*[,;]\s*s\d+)*)\s*[\])]""", RegexOption.IGNORE_CASE)
+
+    /**
+     * Gemini Nano sometimes repeats the source ids inside the text ("… is capacity constrained [s18]."). They are
+     * removed from what the teacher reads and shares, and kept as sources.
+     */
+    fun inlineSources(text: String): Pair<String, List<String>> {
+        val cited = INLINE_SOURCES.findAll(text).flatMap { it.groupValues[1].split(Regex("""\s*[,;]\s*""")) }.map { it.lowercase() }.toList()
+        if (cited.isEmpty()) return text to emptyList()
+        return text.replace(INLINE_SOURCES, "").replace(Regex("""\s+([.,;:!?])"""), "$1").trim() to cited
+    }
+
     /** Drops statements without a valid source id instead of failing a whole meeting on one slip. */
     fun sanitize(summary: Summary, ids: Set<String>): Summary {
-        fun Statement.clean() = copy(sources = sources.filter(ids::contains).distinct()).takeIf { it.text.isNotBlank() && it.sources.isNotEmpty() }
+        fun Statement.clean(): Statement? {
+            val (clean, cited) = inlineSources(text)
+            return copy(text = clean, sources = (sources + cited).filter(ids::contains).distinct()).takeIf { it.text.isNotBlank() && it.sources.isNotEmpty() }
+        }
         val result = summary.copy(
             title = summary.title.trim().ifBlank { "Meeting" }.take(500),
             paragraphs = summary.paragraphs.mapNotNull { it.clean() },
             decisions = summary.decisions.mapNotNull { it.clean() },
             uncertainties = summary.uncertainties.mapNotNull { it.clean() },
             actions = summary.actions.mapNotNull { a ->
-                a.copy(sources = a.sources.filter(ids::contains).distinct()).takeIf { it.text.isNotBlank() && it.sources.isNotEmpty() }
+                val (clean, cited) = inlineSources(a.text)
+                a.copy(text = clean, sources = (a.sources + cited).filter(ids::contains).distinct()).takeIf { it.text.isNotBlank() && it.sources.isNotEmpty() }
             },
         )
         require(result.paragraphs.isNotEmpty() || result.decisions.isNotEmpty() || result.actions.isNotEmpty()) { "summary_empty" }

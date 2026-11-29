@@ -80,9 +80,11 @@ Based on the design review in [design/](design/README.md):
 - Release 1.0.0 candidate 2 on GitHub (adds the Lesson format to candidate 1): signed with the upload key, checksums; checked that the release APK
   carries the Play Integrity provider and no debug provider.
 - Landing page live: https://tamerintech.github.io/context-friend-pro-hybrid/ (GitHub Pages workflow).
-- Animated splash, three-step first-launch introduction, Local AI guide, readiness line on Meetings, the
-  ContextFriend engine when Gemini Nano refuses. Compiled and unit-tested; to be seen on the phone in the
-  device test.
+- Splash scene: a lesson pops up and the phone with ContextFriend takes the notes (`Splash.kt`), three-step
+  first-launch introduction, Local AI guide, readiness line on Meetings, the ContextFriend engine when Gemini
+  Nano refuses. Seen on the Pixel on 29 Nov.
+- Simple mode (default) and Advanced mode (29 Nov).
+- Release-build phone test (29 Nov): cloud notes through Play Integrity, offline Gemini Nano, encrypted link.
 
 ## On the Pixel 11 Pro: background notes and recording (26 Nov)
 

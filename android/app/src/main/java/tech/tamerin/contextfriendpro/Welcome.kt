@@ -41,7 +41,7 @@ import kotlin.math.sin
     val generation by app.generation.collectAsState()
     val speech = remember(generation) { speechReady(app, pref) }
     val notes = localNotesReady(pref.language, pref.engine, nano, app.models.installed(pref.summaryModel))
-    val nanoCovers = localNotesReady(pref.language, "GEMINI_NANO", nano, false) || (nano == NanoState.DOWNLOADABLE && pref.language == "en")
+    val nanoCovers = nanoMayCover(pref.language, pref.engine, nano)
     val ready = speech && notes
     BackHandler(enabled = step > 0) { step-- }
 
@@ -71,7 +71,7 @@ import kotlin.math.sin
                     Panel {
                         WelcomeCheck(speech, ui.t("speech_to_text"))
                         WelcomeCheck(speech, ui.t("speaker_separation"))
-                        WelcomeCheck(notes, ui.t(if (nanoCovers) "summary_writing_nano" else "summary_writing_gemma"))
+                        WelcomeCheck(notes, ui.t(notesLineKey(nanoCovers, nano)))
                     }
                     TextButton(onClick = onGuide, modifier = Modifier.heightIn(min = 48.dp)) {
                         Icon(Icons.Default.Info, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text(ui.t("welcome_local_ai_guide"))

@@ -135,7 +135,8 @@ import kotlinx.coroutines.withContext
 @Composable fun SetupScreen(ui: Ui, pref: Preferences, onBack: () -> Unit, onStarted: () -> Unit) {
     val app = ui.app
     var title by remember { mutableStateOf("") }
-    var template by remember { mutableStateOf("general") }
+    val simple = LocalSimple.current
+    var template by remember { mutableStateOf(if (simple) "parent-teacher" else "general") }
     var spoken by remember { mutableStateOf(pref.language) }
     var informed by remember { mutableStateOf(false) }
     var denied by remember { mutableStateOf(false) }
@@ -165,9 +166,17 @@ import kotlinx.coroutines.withContext
             Heading(ui.t("setup_heading"))
             OutlinedTextField(value = title, onValueChange = { title = it }, label = { Text(ui.t("setup_title_label")) }, singleLine = true,
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done), modifier = Modifier.fillMaxWidth())
-            ChoiceRow(ui.t("setup_format"), ui.t("template_$template"),
-                options = (MeetingTemplate.SCHOOL + MeetingTemplate.MEDICAL + MeetingTemplate.LEGAL).map { it.id to ui.t("template_${it.id}") }) { template = it }
-            ChoiceRow(ui.t("setup_spoken"), languageName(spoken), options = listOf("en", "de", "he").map { it to languageName(it) }) { spoken = it }
+            if (simple) {
+                // Simple mode: the three things teachers record, explained in one line each. The language spoken is the app language.
+                SectionTitle(ui.t("simple_kind_title"))
+                listOf("parent-teacher" to "simple_kind_parent_desc", "lesson" to "simple_kind_lesson_desc", "general" to "simple_kind_other_desc").forEach { (id, desc) ->
+                    BigChoice(ui.t(if (id == "general") "simple_kind_other" else "template_$id"), ui.t(desc), template == id) { template = id }
+                }
+            } else {
+                ChoiceRow(ui.t("setup_format"), ui.t("template_$template"),
+                    options = (MeetingTemplate.SCHOOL + MeetingTemplate.MEDICAL + MeetingTemplate.LEGAL).map { it.id to ui.t("template_${it.id}") }) { template = it }
+                ChoiceRow(ui.t("setup_spoken"), languageName(spoken), options = listOf("en", "de", "he").map { it to languageName(it) }) { spoken = it }
+            }
             Note(ui.t(if (pref.deleteAudioAfterApproval) "setup_policy_delete" else "setup_policy_keep"), Glyphs.Shield,
                 title = ui.t("setup_policy_title"))
             CheckRow(ui.t("setup_informed"), informed) { informed = it }
@@ -188,6 +197,19 @@ import kotlinx.coroutines.withContext
 }
 
 fun languageName(code: String) = when (code) { "de" -> "Deutsch"; "he" -> "עברית"; else -> "English" }
+
+/** One large choice with a one-line explanation (Simple mode). */
+@Composable fun BigChoice(title: String, text: String, selected: Boolean, onClick: () -> Unit) {
+    Panel(onClick = onClick, color = if (selected) Brand.PrimaryContainer else Brand.Surface, border = if (selected) Brand.Primary else Brand.Divider) {
+        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.heightIn(min = 56.dp)) {
+            RadioButton(selected = selected, onClick = null)
+            Column(Modifier.padding(start = 12.dp)) {
+                Text(title, style = MaterialTheme.typography.titleMedium)
+                Text(text, style = MaterialTheme.typography.bodyMedium, color = Brand.Muted)
+            }
+        }
+    }
+}
 
 /** A labelled value that opens a menu of options: compact, and it never overflows sideways. */
 @Composable fun ChoiceRow(label: String, value: String, options: List<Pair<String, String>>, onPick: (String) -> Unit) {

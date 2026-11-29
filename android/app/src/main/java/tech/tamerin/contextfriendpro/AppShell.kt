@@ -79,7 +79,7 @@ private val ROOTS = listOf(Screen.Meetings, Screen.Receive, Screen.Settings)
         }
     }
 
-    CompositionLocalProvider(LocalLayoutDirection provides if (ui.rtl) LayoutDirection.Rtl else LayoutDirection.Ltr) {
+    CompositionLocalProvider(LocalLayoutDirection provides if (ui.rtl) LayoutDirection.Rtl else LayoutDirection.Ltr, LocalSimple provides !pref.advanced) {
         SystemBarIcons(dark = screen != Screen.Recording)
         val root = screen in ROOTS
         Scaffold(containerColor = Brand.Background, contentWindowInsets = WindowInsets(0),

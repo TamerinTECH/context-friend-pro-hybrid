@@ -24,6 +24,8 @@ typealias CopyText=(String)->String
 class MainActivity: ComponentActivity() {
     private val app get()=application as ProApp
     private val locked=mutableStateOf(false)
+    private val intro=mutableStateOf(false)        // the splash scene is on screen (Splash.kt)
+    private val splashGone=mutableStateOf(false)   // Android's own splash has handed over to it
     private var unlockInProgress=false
     private val unlock=registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {result ->unlockInProgress=false;locked.value=result.resultCode!=RESULT_OK}
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -31,18 +33,19 @@ class MainActivity: ComponentActivity() {
         enableEdgeToEdge(statusBarStyle=SystemBarStyle.light(AndroidColor.TRANSPARENT,AndroidColor.TRANSPARENT),
             navigationBarStyle=SystemBarStyle.light(AndroidColor.TRANSPARENT,AndroidColor.TRANSPARENT))
         super.onCreate(savedInstanceState);applyScreenCapture(this,runCatching {app.vault.preferences().allowScreenCapture}.getOrDefault(false))
-        // Splash (themes.xml, drawable/splash_icon_animated.xml): let the icon finish its animation, then the badge grows
-        // and fades into the app. Only on a cold start, so it never slows down returning to the app.
+        // Splash: Android shows the logo (themes.xml, drawable/splash_icon.xml), then the classroom scene (Splash.kt)
+        // starts from that same logo and fades into the app. Once per process and not when the app comes back with
+        // saved state, so it never slows down returning to the app; without the scene the logo simply fades.
+        intro.value=savedInstanceState==null && splashIntroDue(this)
         splashScreen.setOnExitAnimationListener {view ->
-            val ends=(view.iconAnimationStart?.toEpochMilli() ?: 0L)+(view.iconAnimationDuration?.toMillis() ?: 0L)
-            view.postDelayed({
-                view.iconView?.animate()?.scaleX(1.35f)?.scaleY(1.35f)?.alpha(0f)?.setDuration(300)
-                    ?.setInterpolator(android.view.animation.AccelerateInterpolator())?.start()
-                view.animate().alpha(0f).setStartDelay(100).setDuration(260).withEndAction {view.remove()}.start()
-            },(ends-System.currentTimeMillis()).coerceIn(0L,700L))
+            if(intro.value){view.remove();splashGone.value=true}
+            else view.animate().alpha(0f).setDuration(220).withEndAction {view.remove()}.start()
         }
         locked.value=app.vault.preferences().appLock
-        setContent {ContextFriendTheme {if(locked.value) LockedScreen {unlockApp()} else ProInterface(app)}}
+        setContent {ContextFriendTheme {Box(Modifier.fillMaxSize()) {
+            if(locked.value) LockedScreen {unlockApp()} else ProInterface(app)
+            if(intro.value) SplashIntro({splashGone.value}) {intro.value=false}
+        }}}
         handle(intent)
     }
     override fun onNewIntent(intent: android.content.Intent) {super.onNewIntent(intent);handle(intent)}

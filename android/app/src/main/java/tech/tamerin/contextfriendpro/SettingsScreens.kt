@@ -46,14 +46,17 @@ private fun savePrefs(ui: Ui, p: Preferences, onPref: (Preferences) -> Unit) {
     val activity = androidx.compose.ui.platform.LocalContext.current as? android.app.Activity
     var lockError by remember { mutableStateOf(false) }
     val ready = speechReady(app, pref) && localNotesReady(pref.language, pref.engine, nano, app.models.installed(pref.summaryModel))
+    val simple = !pref.advanced
     Column(Modifier.fillMaxSize().statusBarsPadding().verticalScroll(rememberScrollState()).padding(PagePadding), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Heading(t("nav_settings"))
         SectionTitle(t("group_phone"))
         Panel(modifier = Modifier) {
             NavRow(Glyphs.Chip, t("page_ai"), t(if (ready) "ai_ready" else "ai_needs_setup")) { onPage("ai") }
             HorizontalDivider(color = Brand.Divider)
-            NavRow(Glyphs.Storage, t("page_storage"), t(if (pref.deleteAudioAfterApproval) "storage_delete_after" else "storage_keep")) { onPage("storage") }
-            HorizontalDivider(color = Brand.Divider)
+            if (!simple) {
+                NavRow(Glyphs.Storage, t("page_storage"), t(if (pref.deleteAudioAfterApproval) "storage_delete_after" else "storage_keep")) { onPage("storage") }
+                HorizontalDivider(color = Brand.Divider)
+            }
             NavRow(Glyphs.Translate, t("language"), languageName(pref.language)) { onPage("language") }
         }
         SectionTitle(t("group_privacy"))
@@ -61,6 +64,7 @@ private fun savePrefs(ui: Ui, p: Preferences, onPref: (Preferences) -> Unit) {
             NavRow(Glyphs.History, t("page_activity"), t("audit_note")) { onPage("activity") }
             HorizontalDivider(color = Brand.Divider)
             NavRow(Glyphs.Cloud, t("page_cloud"), t(cloudState(config))) { onPage("cloud") }
+            if (!simple) {
             HorizontalDivider(color = Brand.Divider)
             Toggle(t("lock"), pref.appLock) { value ->
                 if (!value || app.getSystemService(KeyguardManager::class.java).isDeviceSecure) savePrefs(ui, pref.copy(appLock = value), onPref) else lockError = true
@@ -70,7 +74,9 @@ private fun savePrefs(ui: Ui, p: Preferences, onPref: (Preferences) -> Unit) {
                 val p = pref.copy(allowScreenCapture = it); activity?.let { a -> applyScreenCapture(a, it) }; savePrefs(ui, p, onPref)
             }
             Text(t("screen_capture_note"), style = MaterialTheme.typography.bodyMedium, color = Brand.Muted)
+            }
         }
+        if (!simple) {
         SectionTitle(t("group_advanced"))
         Panel {
             NavRow(Glyphs.Tune, t("page_models"), t("page_models_sub")) { onPage("models") }
@@ -80,6 +86,11 @@ private fun savePrefs(ui: Ui, p: Preferences, onPref: (Preferences) -> Unit) {
                 HorizontalDivider(color = Brand.Divider)
                 TextButton(onClick = { ui.act { ExampleMeeting.create(app) } }, modifier = Modifier.heightIn(min = 48.dp)) { Text(t("debug_example")) }
             }
+        }
+        }
+        Panel {
+            Toggle(t("advanced_mode"), pref.advanced) { savePrefs(ui, pref.copy(advanced = it), onPref) }
+            Text(t("advanced_mode_note"), style = MaterialTheme.typography.bodyMedium, color = Brand.Muted)
         }
         Text(t("loss_notice"), style = MaterialTheme.typography.bodyMedium, color = Brand.Muted)
         Text(t("disclaimer"), style = MaterialTheme.typography.bodyMedium, color = Brand.Muted)
@@ -165,16 +176,18 @@ private fun cloudState(config: HybridConfig) = when {
             ReadyLine(ui, app.models.installed(pref.asrModel), t("speech_to_text"))
             ReadyLine(ui, app.models.installed("pyannote-segmentation3") && app.models.installed("titanet-small"), t("speaker_separation"))
         }
-        SectionTitle(t("engine"))
-        Panel {
-            EnginePreference.entries.forEach { e ->
-                RadioRow(t("engine_${e.name}"), pref.engine == e.name) { savePrefs(ui, pref.copy(engine = e.name), onPref) }
+        if (pref.advanced) {
+            SectionTitle(t("engine"))
+            Panel {
+                EnginePreference.entries.forEach { e ->
+                    RadioRow(t("engine_${e.name}"), pref.engine == e.name) { savePrefs(ui, pref.copy(engine = e.name), onPref) }
+                }
+                Text(t("engine_note"), style = MaterialTheme.typography.bodyMedium, color = Brand.Muted)
             }
-            Text(t("engine_note"), style = MaterialTheme.typography.bodyMedium, color = Brand.Muted)
         }
         PrimaryButton(t("prepare_title_short"), { onPage("prepare") })
         SecondaryButton(t("guide_title"), { onPage("guide") }, icon = Icons.Default.Info)
-        SecondaryButton(t("page_models"), { onPage("models") })
+        if (pref.advanced) SecondaryButton(t("page_models"), { onPage("models") })
     }
 }
 
@@ -198,7 +211,7 @@ private fun cloudState(config: HybridConfig) = when {
     val cancel = remember { AtomicBoolean(false) }
     val scope = rememberCoroutineScope()
     // Notes: Gemini Nano when this phone has it and the language is English; otherwise the ContextFriend engine.
-    val nanoCovers = localNotesReady(pref.language, "GEMINI_NANO", nano, false) || (nano == NanoState.DOWNLOADABLE && pref.language == "en")
+    val nanoCovers = nanoMayCover(pref.language, pref.engine, nano)
     val needed = remember(generation, nanoCovers, pref) {
         listOf(pref.asrModel, "pyannote-segmentation3", "titanet-small") + if (nanoCovers) emptyList() else listOf(pref.summaryModel)
     }
@@ -213,7 +226,7 @@ private fun cloudState(config: HybridConfig) = when {
             ReadyLine(ui, app.models.installed(pref.asrModel), t("speech_to_text"))
             ReadyLine(ui, app.models.installed("pyannote-segmentation3") && app.models.installed("titanet-small"), t("speaker_separation"))
             ReadyLine(ui, localNotesReady(pref.language, pref.engine, nano, app.models.installed(pref.summaryModel)),
-                t(if (nanoCovers) "summary_writing_nano" else "summary_writing_gemma"))
+                t(notesLineKey(nanoCovers, nano)))
         }
         if (missing.isEmpty() && localNotesReady(pref.language, pref.engine, nano, app.models.installed(pref.summaryModel))) {
             Note(t("prepare_done"), Icons.Default.Check, Brand.SuccessContainer, Brand.Success)

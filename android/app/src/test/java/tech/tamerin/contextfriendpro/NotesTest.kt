@@ -155,4 +155,15 @@ class CloudDraftTest {
     @Test(expected = IllegalArgumentException::class) fun draftNeedsACloudModel(): Unit = runBlocking {
         draft().send(FakeModel(NotesEngine.GEMINI_NANO), HybridConfig(), true, true, emptySet())
     }
+
+    @Test fun sourceIdsWrittenIntoTheTextMoveToTheSources() {
+        val raw = """{"title":"T","paragraphs":[{"text":"It is capacity constrained [s2, s3]. More later (s4).","sources":["s1"]}],
+            "actions":[{"text":"Send the plan [s3]","owner":null,"due":null,"sources":[]}]}"""
+        val summary = Notes.sanitize(Notes.parse(raw), setOf("s1", "s2", "s3", "s4"))
+        assertEquals("It is capacity constrained. More later.", summary.paragraphs.single().text)
+        assertEquals(listOf("s1", "s2", "s3", "s4"), summary.paragraphs.single().sources)
+        assertEquals("Send the plan", summary.actions.single().text)
+        assertEquals(listOf("s3"), summary.actions.single().sources)
+        assertEquals("Plain text [see notes] stays" to emptyList<String>(), Notes.inlineSources("Plain text [see notes] stays"))
+    }
 }

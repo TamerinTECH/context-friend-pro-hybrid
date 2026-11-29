@@ -469,3 +469,25 @@ silence. The old level display hid this; the new one shows it.
 
 Still open on the Pixel: cloud notes through `eu`, QR and phone-to-phone transfer, airplane mode,
 screenshots in three languages.
+
+### Pixel 11 Pro — 29 November 2026, release build
+
+1.0.0 candidate 2 (build 11, signed with the upload key, Play Integrity provider), installed after removing
+the debug build; live Firebase project. Speech: an English podcast from YouTube through the PC speakerphone
+about a metre from the phone (test only, not used in any published material).
+
+| Check | Result |
+|---|---|
+| Install, splash | PASS (Ron) |
+| First launch, "Get this phone ready" | **Bug:** chose the ContextFriend engine (3.3 GB) because the Gemini Nano check had not finished; Nano showed "Ready" moments later. Fixed in build 12 |
+| Recording 3:36, level, "Sound heard" | PASS; quiet at that distance ("Sound is coming in, but quietly"), counter rose steadily |
+| Notes in the background | PASS: "Created on this phone · Gemini Nano", log `answered with option=configured json=true`, every point with sources. Speech to text took about 11 min because whisper-small had been selected; whisper-tiny (the default) is 3–4× faster than real time |
+| Notes text | **Bug:** Nano repeated source ids in the text ("[s12, s13]"). Fixed in build 12 |
+| **Cloud notes** (names to protect, Review what you send, Send once) | **PASS: App Check accepted the release APK through Play Integrity**; Gemini answered; "Cloud-assisted · Gemini, names replaced" |
+| Privacy activity | PASS: "Cloud notes (names replaced) · In the cloud" and "Notes written · On this phone" |
+| **Offline** (airplane mode on, Wi-Fi off, ping fails) | **PASS:** Create notes again → new Gemini Nano notes without network or App Check |
+| Encrypted link | PASS: QR code and Send link after Create link |
+| Build 12 (Simple mode, splash scene, both fixes) | Splash scene plays from the logo into the app; Simple Settings show On-device AI, Language, Privacy activity, Cloud assistance, Advanced mode; whisper-tiny selectable under Advanced |
+
+Not run: receiving on a second phone (no second phone), German and Hebrew screens, the splash hand-over from
+the launcher icon (Ron checks), a 30-minute recording.

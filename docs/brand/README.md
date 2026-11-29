@@ -31,6 +31,7 @@ Android (written by the same script into `android/app/src/main/res/`):
 | `drawable/ic_launcher_monochrome.xml` | Themed icon (Android 13+) |
 | `drawable/ic_stat_contextfriend.xml` | Notification icon (white silhouette) |
 | `drawable/logo.xml` | In-app logo (`BrandMark`) |
+| `drawable/splash_icon.xml` | Splash icon: the logo, still; the splash scene starts from it |
 
 ## Colours
 

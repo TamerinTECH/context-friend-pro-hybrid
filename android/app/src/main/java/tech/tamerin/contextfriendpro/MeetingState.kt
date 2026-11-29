@@ -94,6 +94,21 @@ fun localNotesReady(language: String, engine: String, nano: NanoState, gemmaInst
     return Policy.chooseOnDevice(language, preference, OnDeviceOptions(nano, gemmaInstalled, gemmaFitsMemory = true)) is LocalChoice.Use
 }
 
+/**
+ * Whether Gemini Nano writes the notes, so the ContextFriend engine (3.3 GB) is not needed. While the Nano check is
+ * still running ([NanoState.UNKNOWN]), English notes in automatic mode wait for its answer instead of downloading Gemma.
+ */
+fun nanoMayCover(language: String, engine: String, nano: NanoState): Boolean =
+    localNotesReady(language, "GEMINI_NANO", nano, false) ||
+        (language == "en" && engine != "GEMMA_LOCAL" && (nano == NanoState.DOWNLOADABLE || nano == NanoState.UNKNOWN))
+
+/** The label for the notes line on the setup screens. */
+fun notesLineKey(nanoCovers: Boolean, nano: NanoState): String = when {
+    nanoCovers && nano == NanoState.UNKNOWN -> "prepare_checking_nano"
+    nanoCovers -> "summary_writing_nano"
+    else -> "summary_writing_gemma"
+}
+
 /** Failure codes that mean "set up on-device AI first" rather than "try again". */
 val SETUP_FAILURES = setOf("nano_not_downloaded", "nano_downloading", "nano_unavailable", "nano_not_ready", "gemma_missing", "no_on_device_engine",
     "stage_failed_retry_or_check_models", "model_integrity_failed")

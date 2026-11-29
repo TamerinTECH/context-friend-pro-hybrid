@@ -66,7 +66,7 @@ private fun reasonOf(e: Throwable) = e.message?.takeIf { it in SHARE_REASONS } ?
                 MethodCard(Glyphs.Link, t("method_link"), t("method_link_text").replace("{days}", CloudShare.TTL_DAYS.toString())) { linkOpen = !linkOpen }
                 if (linkOpen) LinkFlow(ui, s)
             }
-            if (!s.received) MethodCard(Glyphs.Phone, t("method_nearby"), t("method_nearby_text"), onNearby)
+            if (!s.received && !LocalSimple.current) MethodCard(Glyphs.Phone, t("method_nearby"), t("method_nearby_text"), onNearby)
             MethodCard(Icons.Default.Share, t("method_app"), t("method_app_text")) {
                 app.startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, outgoing), t("method_app"))
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))

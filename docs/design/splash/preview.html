@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ContextFriend Pro: splash concepts</title>
+<!--
+  Preview of the splash animation for ContextFriend Pro (Android). Open this file in a browser.
+
+  Concept B ("The lesson pops up") was chosen on 29 Nov 2026 and is built into the app:
+  android/app/src/main/java/tech/tamerin/contextfriendpro/Splash.kt uses the same shapes and the same numbers.
+  A and C are kept here as alternatives.
+
+  Everything is drawn from one function of time, the concept's pose(t): there are no CSS animations, so every
+  moment can be stepped through. The artwork uses only flat fills and round strokes.
+-->
+<style>
+  :root { --navy:#162E51; --blue:#245FD6; --muted:#5F6E83; --page:#EEF2F7; --line:#DCE4F0; }
+  * { box-sizing: border-box; }
+  body { margin:0; font: 15px/1.45 "Segoe UI", system-ui, sans-serif; color: var(--navy); background: var(--page); }
+  header { padding: 22px 28px 6px; display:flex; flex-wrap:wrap; gap: 10px 24px; align-items:center; max-width: 1180px; margin: 0 auto; }
+  h1 { font-size: 20px; margin: 0; font-weight: 600; }
+  header p { margin: 0; color: var(--muted); flex-basis: 100%; max-width: 76ch; }
+  .controls { display:flex; gap: 10px; align-items:center; flex-wrap:wrap; margin-inline-start:auto; }
+  button, select { font: inherit; color: var(--navy); background:#fff; border:1px solid var(--line); border-radius: 12px; padding: 7px 14px; cursor:pointer; }
+  button.primary { background: var(--blue); border-color: var(--blue); color:#fff; font-weight:600; }
+  button:focus-visible, select:focus-visible, input:focus-visible { outline: 3px solid #9AB8FF; outline-offset: 2px; }
+  label { display:inline-flex; gap:6px; align-items:center; color: var(--muted); }
+  main { display:flex; flex-wrap:wrap; gap: 30px; justify-content:center; padding: 16px 20px 48px; }
+  .concept { width: 318px; }
+  .device { width: 318px; border-radius: 46px; background:#0E1626; padding: 9px; box-shadow: 0 18px 40px rgba(22,46,81,.22); cursor:pointer; }
+  .screen { position:relative; width:100%; aspect-ratio: 360 / 800; border-radius: 37px; overflow:hidden; background:#F7F8FA; }
+  .screen img, .screen svg { position:absolute; inset:0; width:100%; height:100%; display:block; }
+  .screen img { object-fit: cover; object-position: top; }
+  .concept h2 { font-size: 17px; margin: 16px 0 2px; font-weight:600; }
+  .concept h2 span { color: var(--blue); }
+  .concept p { margin: 0 0 8px; color: var(--muted); min-height: 5.8em; }
+  .row { display:flex; gap:10px; align-items:center; }
+  .row input[type=range] { flex:1; accent-color: var(--blue); }
+  .row output { font-variant-numeric: tabular-nums; color: var(--muted); width: 4.6em; text-align:end; }
+  .concept.pick .device { box-shadow: 0 0 0 4px #F6C453, 0 18px 40px rgba(22,46,81,.22); }
+</style>
+</head>
+<body>
+<header>
+  <h1>ContextFriend Pro: splash concepts</h1>
+  <div class="controls">
+    <button class="primary" id="playAll">Play all</button>
+    <label>Speed <select id="speed"><option value="1">1×</option><option value="0.5">0.5×</option><option value="0.25">0.25×</option></select></label>
+    <label><input type="checkbox" id="loop" checked> Loop</label>
+    <label><input type="checkbox" id="toApp" checked> End in the app</label>
+  </div>
+  <p>Three ideas with the same drawing: a lesson in class, and ContextFriend on the phone listening and writing the notes.
+     Click a phone to replay it, or drag its slider to step through. The first 350 ms are what Android itself shows while the app starts.
+     <strong>B is the one in the app</strong> (Splash.kt).</p>
+</header>
+<main id="main"></main>
+
+<script>
+'use strict';
+
+/* ---------- helpers ---------- */
+const clamp01 = x => Math.max(0, Math.min(1, x));
+const seg = (t, a, b) => clamp01((t - a) / (b - a));
+const lerp = (a, b, p) => a + (b - a) * p;
+const E = {
+  out: x => 1 - Math.pow(1 - x, 3),
+  inOut: x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2,
+  back: (x, k = 1.6) => 1 + (k + 1) * Math.pow(x - 1, 3) + k * Math.pow(x - 1, 2),
+};
+const PRE = 350;            // Android's own splash before the app draws (the time varies on a real phone)
+const HOLD = 450, EXIT = 420, APP = 900;
+
+/* ---------- the drawing: one scene, 360 x 800 ---------- */
+const LOGO = `
+  <path fill="#F6C453" d="M36,9 L64,9 Q70,9 71.4,15 L74.2,28 L25.8,28 L28.6,15 Q30,9 36,9 Z"/>
+  <g data-k="lid1"><path fill="#245FD6" d="M40.70,16.80 A2.3,2.3 0 0 1 45.30,16.80 V21.20 A2.3,2.3 0 0 1 40.70,21.20 Z"/></g>
+  <g data-k="lid2"><path fill="#245FD6" d="M47.70,14.30 A2.3,2.3 0 0 1 52.30,14.30 V22.70 A2.3,2.3 0 0 1 47.70,22.70 Z"/></g>
+  <g data-k="lid3"><path fill="#245FD6" d="M54.70,17.80 A2.3,2.3 0 0 1 59.30,17.80 V20.20 A2.3,2.3 0 0 1 54.70,20.20 Z"/></g>
+  <path fill="#245FD6" d="M22,28 H78 A17,17 0 0 1 95,45 V73 A17,17 0 0 1 78,90 H22 A17,17 0 0 1 5,73 V45 A17,17 0 0 1 22,28 Z"/>
+  <g data-k="eyes" fill="none" stroke="#FFFFFF" stroke-width="4.6" stroke-linecap="round">
+    <path d="M22.52,53.70 A10,10 0 0 1 39.48,53.70"/><path d="M60.52,53.70 A10,10 0 0 1 77.48,53.70"/>
+  </g>`;
+
+function sceneSVG(id) {
+  const chalk = 'fill="none" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1"';
+  const sleeve = 'fill="none" stroke="#1E3A6B" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"';
+  return `
+<svg class="scene" viewBox="0 -28 360 800" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A teacher explains at the board, three pupils listen, and a phone with ContextFriend takes the notes">
+  <defs><clipPath id="${id}-room"><rect x="24" y="132" width="312" height="320" rx="36"/></clipPath></defs>
+  <rect x="0" y="-28" width="360" height="800" fill="#FFFFFF"/>
+  <g data-k="world">
+
+    <!-- the classroom -->
+    <g data-k="stage">
+      <rect x="24" y="132" width="312" height="320" rx="36" fill="#E6EEFC"/>
+      <g clip-path="url(#${id}-room)">
+        <rect x="24" y="304" width="312" height="150" fill="#D8E5F9"/>
+
+        <g data-k="clock">
+          <circle cx="311" cy="161" r="10" fill="#FFFFFF" stroke="#B7C7E2" stroke-width="2.5"/>
+          <path d="M311,161 V155" stroke="#162E51" stroke-width="1.8" stroke-linecap="round"/>
+          <path data-k="hand" d="M311,161 L315.5,163.5" stroke="#162E51" stroke-width="1.8" stroke-linecap="round"/>
+        </g>
+
+        <g data-k="board">
+          <rect x="42" y="156" width="184" height="114" rx="7" fill="#FFFFFF" stroke="#B7C7E2" stroke-width="3"/>
+          <rect x="58" y="270.5" width="152" height="5" rx="2.5" fill="#9FB3D4"/>
+          <rect x="148" y="266.5" width="14" height="4" rx="2" fill="#F6C453"/>
+          <rect x="168" y="266.5" width="16" height="4" rx="2" fill="#245FD6"/>
+          <path data-k="wedge" d="M82,200 L82,181 A19,19 0 0 1 101,200 Z" fill="#F6C453"/>
+          <path data-k="pie" d="M82,181 A19,19 0 1 1 81.9,181" stroke="#245FD6" stroke-width="2.6" ${chalk}/>
+          <path data-k="pieL" d="M82,181 L82,200 L101,200" stroke="#245FD6" stroke-width="2.6" ${chalk}/>
+          <path data-k="l1" d="M116,186 H198" stroke="#1E3A6B" stroke-width="3.4" ${chalk}/>
+          <path data-k="l2" d="M116,198 H184" stroke="#8FA3C6" stroke-width="3.4" ${chalk}/>
+          <path data-k="l3" d="M116,210 H166" stroke="#8FA3C6" stroke-width="3.4" ${chalk}/>
+          <path data-k="curve" d="M60,244 C70,230 82,230 92,244 S114,258 124,244 S146,230 156,244 S178,258 188,244" stroke="#245FD6" stroke-width="2.6" ${chalk}/>
+          <circle data-k="dot" cx="188" cy="244" r="3.8" fill="#F6C453"/>
+        </g>
+
+        <g data-k="teacher">
+          <path d="M256,306 L300,306 L302,384 L254,384 Z" fill="#CDB48C"/>
+          <path d="M278,326 V384" stroke="#B0966C" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M254,236 C254,224 262,218 271,217 L285,217 C294,218 302,224 302,236 L303.5,314 L252.5,314 Z" fill="#1E3A6B"/>
+          <path d="M278,234 V314" stroke="#162E51" stroke-width="1.4"/>
+          <path d="M271.5,217 L278,234 L284.5,217 Z" fill="#FFFFFF"/>
+          <rect x="273.5" y="206" width="9" height="13" rx="3" fill="#DDA77F"/>
+          <g transform="rotate(-10 281 262)">
+            <rect x="271" y="249" width="21" height="27" rx="2.5" fill="#F6C453"/>
+            <rect x="271" y="249" width="4.5" height="27" rx="2" fill="#DFA83A"/>
+          </g>
+          <path d="M297,230 L307,255 L291,265" ${sleeve}/>
+          <circle cx="289" cy="265.5" r="5" fill="#EDBE96"/>
+          <g data-k="arm">
+            <path d="M229,221 L215,204" stroke="#162E51" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M259,230 L244,245 L231,225" ${sleeve}/>
+            <circle cx="229.5" cy="222" r="5" fill="#EDBE96"/>
+          </g>
+          <circle cx="262.5" cy="198" r="3" fill="#E3B089"/><circle cx="293.5" cy="198" r="3" fill="#E3B089"/>
+          <circle cx="278" cy="196" r="16" fill="#EDBE96"/>
+          <path d="M262,198 C260,184 268,177 278,177 C288,177 296,184 294,198 C292,191 288,187 281,187 C274,188 267,190 262,198 Z" fill="#2A2530"/>
+          <circle cx="272" cy="199" r="1.7" fill="#162E51"/><circle cx="284" cy="199" r="1.7" fill="#162E51"/>
+          <path data-k="smile" d="M273.5,204.5 Q278,209 282.5,204.5" fill="none" stroke="#162E51" stroke-width="1.6" stroke-linecap="round"/>
+          <ellipse data-k="mouth" cx="278" cy="206" rx="3" ry="2" fill="#8C3B3B"/>
+        </g>
+
+        <g data-k="far">
+          <path d="M138,470 L138,404 C138,382 153,364 170,361 L190,361 C207,364 222,382 222,404 L222,470 Z" fill="#E98A6C"/>
+          <rect x="175" y="348" width="10" height="15" rx="3" fill="#B97F55"/>
+          <g fill="#22202B">
+            <circle cx="180" cy="338" r="15"/><circle cx="167" cy="331" r="7"/><circle cx="172" cy="324" r="7"/>
+            <circle cx="181" cy="321" r="7.5"/><circle cx="190" cy="325" r="7"/><circle cx="194" cy="333" r="7"/>
+            <circle cx="166" cy="341" r="6.5"/><circle cx="195" cy="342" r="6.5"/>
+          </g>
+        </g>
+
+        <g data-k="desk">
+          <rect x="24" y="426" width="312" height="40" fill="#F1E2C8"/>
+          <rect x="24" y="426" width="312" height="3" fill="#E0CBA4"/>
+        </g>
+
+        <g data-k="left">
+          <path d="M20,470 L20,446 C20,426 38,412 60,411 L84,411 C106,412 124,426 124,446 L124,470 Z" fill="#4F7FE0"/>
+          <ellipse cx="72" cy="413.5" rx="25" ry="9.5" fill="#3E6BCB"/>
+          <rect x="65" y="394" width="14" height="16" rx="4" fill="#DDA77F"/>
+          <circle cx="49.5" cy="381" r="4.2" fill="#E3B089"/><circle cx="94.5" cy="381" r="4.2" fill="#E3B089"/>
+          <circle cx="72" cy="378" r="23" fill="#3A2A22"/>
+          <path d="M57,368 Q64,359 76,358" fill="none" stroke="#574233" stroke-width="3" stroke-linecap="round"/>
+        </g>
+
+        <g data-k="right">
+          <path d="M236,470 L236,446 C236,426 254,412 276,411 L300,411 C322,412 340,426 340,446 L340,470 Z" fill="#F6C453"/>
+          <rect x="281" y="394" width="14" height="19" rx="4" fill="#E3B089"/>
+          <circle cx="266" cy="381" r="4.2" fill="#EDBE96"/><circle cx="310" cy="381" r="4.2" fill="#EDBE96"/>
+          <circle cx="288" cy="378" r="22.5" fill="#6B4226"/>
+          <path d="M273,369 Q279,359 290,358" fill="none" stroke="#85573A" stroke-width="3" stroke-linecap="round"/>
+          <path d="M280,394 C276,412 280,430 289,441 C298,430 301,412 296,394 Z" fill="#6B4226"/>
+          <rect x="280" y="391" width="16" height="6" rx="3" fill="#245FD6"/>
+        </g>
+      </g>
+    </g>
+
+    <!-- the teacher's words on their way to the phone -->
+    <g data-k="sound">
+      <g data-k="arcs" fill="none" stroke="#71A3FF" stroke-width="2.4" stroke-linecap="round"></g>
+      <g data-k="dots"></g>
+    </g>
+
+    <!-- notes card (concept C), behind the phone -->
+    <g data-k="card">
+      <rect x="215" y="477" width="94" height="72" rx="13" fill="#162E51" opacity=".14"/>
+      <rect x="212" y="470" width="94" height="72" rx="13" fill="#FFFFFF" stroke="#B7C7E2" stroke-width="1.6"/>
+      <rect data-k="c0" x="236" y="481" width="46" height="5.5" rx="2.75" fill="#162E51"/>
+      <g data-k="c1"><circle cx="239.5" cy="498.5" r="3.2" fill="#177353"/><rect x="246" y="496.25" width="30" height="4.5" rx="2.25" fill="#C9D6EA"/><rect data-chip x="281" y="495" width="17" height="7" rx="3.5" fill="#F6C453"/></g>
+      <g data-k="c2"><circle cx="239.5" cy="512.5" r="3.2" fill="#177353"/><rect x="246" y="510.25" width="24" height="4.5" rx="2.25" fill="#C9D6EA"/><rect data-chip x="281" y="509" width="17" height="7" rx="3.5" fill="#F6C453"/></g>
+      <g data-k="c3"><circle cx="239.5" cy="526.5" r="3.2" fill="#177353"/><rect x="246" y="524.25" width="28" height="4.5" rx="2.25" fill="#C9D6EA"/><rect data-chip x="281" y="523" width="17" height="7" rx="3.5" fill="#F6C453"/></g>
+    </g>
+
+    <!-- the phone with ContextFriend -->
+    <g data-k="phone">
+      <g data-k="body">
+        <rect x="137" y="390" width="96" height="184" rx="20" fill="#162E51" opacity=".13"/>
+        <rect x="132" y="380" width="96" height="184" rx="20" fill="#162E51"/>
+        <rect x="137" y="385" width="86" height="174" rx="15.5" fill="#FFFFFF"/>
+        <circle cx="180" cy="394" r="2.6" fill="#162E51"/>
+        <rect x="166" y="549" width="28" height="3" rx="1.5" fill="#DCE4F0"/>
+      </g>
+      <g data-k="logo" transform="translate(152 402.28) scale(.56)">${LOGO}</g>
+      <g data-k="meter"></g>
+      <g data-k="notes">
+        <rect data-k="n0" x="149" y="487" width="40" height="5" rx="2.5" fill="#162E51"/>
+        <g data-k="n1"><circle cx="151.5" cy="502" r="2.6" fill="#177353"/><rect x="158" y="500" width="52" height="4" rx="2" fill="#C9D6EA"/></g>
+        <g data-k="n2"><circle cx="151.5" cy="513" r="2.6" fill="#177353"/><rect x="158" y="511" width="42" height="4" rx="2" fill="#C9D6EA"/></g>
+        <g data-k="n3"><circle cx="151.5" cy="524" r="2.6" fill="#177353"/><rect x="158" y="522" width="48" height="4" rx="2" fill="#C9D6EA"/></g>
+      </g>
+      <g data-k="script" fill="#C9D6EA">
+        <rect data-k="t0" x="149" y="487" width="62" height="4" rx="2"/>
+        <rect data-k="t1" x="149" y="498" width="54" height="4" rx="2"/>
+        <rect data-k="t2" x="149" y="509" width="60" height="4" rx="2"/>
+        <rect data-k="t3" x="149" y="520" width="38" height="4" rx="2"/>
+      </g>
+      <g data-k="badge">
+        <path d="M0,-12.5 L10.5,-8.5 V-1 C10.5,6.5 5.5,11 0,13.5 C-5.5,11 -10.5,6.5 -10.5,-1 V-8.5 Z" fill="#177353" stroke="#FFFFFF" stroke-width="2.6" stroke-linejoin="round"/>
+        <path d="M-4.6,0.4 L-1.3,3.8 L5,-3.4" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+    </g>
+  </g>
+
+  <g data-k="sys" transform="translate(180 372) scale(1.277) translate(-50 -49.5)">${LOGO.replace(/ data-k="[^"]*"/g, '')}</g>
+
+  <g data-k="word">
+    <text x="180" y="621" text-anchor="middle" font-family="'Google Sans', Roboto, 'Segoe UI', system-ui, sans-serif" font-size="27" font-weight="600" fill="#162E51" letter-spacing="-.2">ContextFriend <tspan fill="#245FD6">Pro</tspan></text>
+  </g>
+</svg>`;
+}
+
+/* ---------- pose: where everything is at one moment ---------- */
+function rest() {
+  return {
+    cam: { s: 1, vx: 180, vy: 430 },   // the logo's centre (180, 430) is shown at (vx, vy), scaled by s
+    bodyO: 1, bodyS: 1,                // the phone around the logo
+    phone: { o: 1, y: 0, r: 0 },
+    stage: { o: 1, s: 1 },
+    board: { o: 1, y: 0, draw: 1 },
+    teacher: { o: 1, x: 0 }, arm: 0,
+    left: 0, far: 0, right: 0,         // the pupils' vertical offsets
+    speak: [1e9, 1e9],                 // when the teacher speaks (ms)
+    listenFrom: 1e9,
+    meterO: 1,
+    notes: [1, 1, 1, 1],               // title and three points on the phone
+    script: [0, 0, 0, 0],              // transcript lines on the phone (concept C)
+    badge: 1,
+    card: null,                        // { pop, rows: [title, 1, 2, 3] }
+    word: { o: 1, y: 0 },
+    blinkAt: 1e9,
+    sys: 0,                            // Android's own splash logo, for the concepts that do not start from it
+  };
+}
+
+const CONCEPTS = [
+  {
+    id: 'A', name: 'It was in the room', D: 2500,
+    blurb: 'Starts as the logo, exactly where Android’s own splash leaves it. The view pulls back: the logo is on a phone, in the middle of a lesson. The teacher speaks, the phone listens, the notes appear.',
+    pose(t) {
+      const p = rest();
+      const z = E.inOut(seg(t, 120, 1020));
+      p.cam = { s: lerp(2.28, 1, z), vx: 180, vy: lerp(372, 430, z) };
+      p.bodyO = seg(t, 140, 460);
+      p.bodyS = lerp(1.7, 1, E.out(seg(t, 140, 900)));
+      p.stage = { o: E.out(seg(t, 300, 760)), s: lerp(1.16, 1, E.out(seg(t, 300, 1080))) };
+      const k = E.out(seg(t, 360, 1080));
+      p.left = lerp(46, 0, k); p.right = lerp(46, 0, k); p.far = lerp(24, 0, k);
+      p.teacher = { o: 1, x: lerp(22, 0, k) };
+      p.board = { o: 1, y: 0, draw: seg(t, 620, 1320) };
+      p.speak = [980, 2120]; p.listenFrom = 1560;
+      p.meterO = seg(t, 900, 1150);
+      p.notes = [seg(t, 1480, 1660), seg(t, 1660, 1840), seg(t, 1820, 2000), seg(t, 1980, 2160)];
+      p.badge = E.back(seg(t, 2180, 2420), 2.4);
+      p.word = { o: seg(t, 1520, 1900), y: lerp(10, 0, E.out(seg(t, 1520, 1950))) };
+      p.blinkAt = 2230;
+      return p;
+    },
+  },
+  {
+    id: 'B', name: 'The lesson pops up', D: 2600,
+    blurb: 'Like a pop-up book: the board drops in and writes itself, the teacher steps in, the pupils come up one by one. The phone jumps in last, blinks, and ticks off the notes.',
+    pose(t) {
+      const p = rest();
+      p.sys = 1 - seg(t, 0, 180);
+      p.stage = { o: seg(t, 40, 280), s: lerp(.86, 1, E.back(seg(t, 40, 480), 1.2)) };
+      p.board = { o: seg(t, 160, 340), y: lerp(-70, 0, E.back(seg(t, 160, 620), 1.3)), draw: seg(t, 520, 1240) };
+      p.teacher = { o: seg(t, 340, 500), x: lerp(90, 0, E.out(seg(t, 340, 800))) };
+      p.arm = lerp(38, 0, E.back(seg(t, 640, 1000), 1.8));
+      p.left = lerp(130, 0, E.back(seg(t, 520, 940), 1.2));
+      p.far = lerp(140, 0, E.back(seg(t, 620, 1040), 1.2));
+      p.right = lerp(130, 0, E.back(seg(t, 720, 1140), 1.2));
+      const up = seg(t, 960, 1460);
+      p.phone = { o: seg(t, 960, 1040), y: lerp(330, 0, E.back(up, 1.25)), r: lerp(-12, 0, E.out(up)) };
+      p.blinkAt = 1520;
+      p.speak = [1260, 2320]; p.listenFrom = 1720;
+      p.notes = [seg(t, 1700, 1860), seg(t, 1860, 2020), seg(t, 2010, 2170), seg(t, 2160, 2320)];
+      p.badge = E.back(seg(t, 2320, 2550), 2.4);
+      p.word = { o: seg(t, 1880, 2240), y: lerp(10, 0, E.out(seg(t, 1880, 2280))) };
+      return p;
+    },
+  },
+  {
+    id: 'C', name: 'Spoken becomes written', D: 2800,
+    blurb: 'The calm one. The lesson is simply there; what moves is the meaning: the teacher’s words flow into the phone and come out as a card of notes, each point with its source.',
+    pose(t) {
+      const p = rest();
+      p.sys = 1 - seg(t, 0, 220);
+      p.stage = { o: seg(t, 60, 440), s: lerp(1.05, 1, E.out(seg(t, 60, 780))) };
+      p.phone = { o: seg(t, 80, 380), y: lerp(44, 0, E.out(seg(t, 80, 640))), r: 0 };
+      p.board = { o: 1, y: 0, draw: seg(t, 220, 980) };
+      p.speak = [440, 2040]; p.listenFrom = 980;
+      p.meterO = seg(t, 380, 620);
+      p.notes = [0, 0, 0, 0];
+      p.script = [seg(t, 1000, 1260), seg(t, 1240, 1500), seg(t, 1480, 1740), seg(t, 1720, 1940)];
+      p.card = {
+        pop: seg(t, 1120, 1580),
+        rows: [seg(t, 1520, 1700), seg(t, 1680, 1880), seg(t, 1880, 2080), seg(t, 2080, 2280)],
+      };
+      p.badge = E.back(seg(t, 2320, 2550), 2.4);
+      p.word = { o: seg(t, 2020, 2400), y: lerp(10, 0, E.out(seg(t, 2020, 2440))) };
+      p.blinkAt = 2500;
+      return p;
+    },
+  },
+];
+
+/* ---------- drawing a pose ---------- */
+const P0 = [262, 213], P1 = [226, 252], P2 = [197, 380];     // the path of the words: from the teacher to the phone
+const bez = u => [(1 - u) * (1 - u) * P0[0] + 2 * (1 - u) * u * P1[0] + u * u * P2[0], (1 - u) * (1 - u) * P0[1] + 2 * (1 - u) * u * P1[1] + u * u * P2[1]];
+const about = (cx, cy, inner) => `translate(${cx} ${cy}) ${inner} translate(${-cx} ${-cy})`;
+const el = (name, attrs) => { const e = document.createElementNS('http://www.w3.org/2000/svg', name); for (const a in attrs) e.setAttribute(a, attrs[a]); return e; };
+
+function makePlayer(host, concept, index) {
+  host.innerHTML = `
+    <div class="device" title="Click to replay"><div class="screen">
+      <img src="../../screenshots/1-meetings.png" alt="">${sceneSVG('s' + index)}
+    </div></div>
+    <h2><span>${concept.id}</span> &nbsp;${concept.name}</h2>
+    <p>${concept.blurb}</p>
+    <div class="row"><input type="range" min="${-PRE}" max="${concept.D + HOLD}" step="10" value="${-PRE}" aria-label="Time in concept ${concept.id}"><output></output></div>`;
+  const svg = host.querySelector('svg'), range = host.querySelector('input'), out = host.querySelector('output');
+  const $ = name => svg.querySelector(`[data-k="${name}"]`);
+  const g = {};
+  for (const n of ['world', 'stage', 'clock', 'hand', 'board', 'wedge', 'pie', 'pieL', 'l1', 'l2', 'l3', 'curve', 'dot', 'teacher', 'arm', 'smile', 'mouth',
+    'far', 'desk', 'left', 'right', 'sound', 'arcs', 'dots', 'card', 'c0', 'c1', 'c2', 'c3', 'phone', 'body', 'logo', 'lid1', 'lid2', 'lid3', 'eyes', 'meter',
+    'notes', 'n0', 'n1', 'n2', 'n3', 't0', 't1', 't2', 't3', 'badge', 'word', 'sys']) g[n] = $(n);
+
+  // speech arcs around the teacher's mouth, opening towards the class
+  const arcs = [13, 20, 27].map(r => {
+    const a0 = 122 * Math.PI / 180, a1 = 184 * Math.PI / 180, cx = 268, cy = 207;
+    const a = el('path', { d: `M${(cx + r * Math.cos(a0)).toFixed(2)},${(cy + r * Math.sin(a0)).toFixed(2)} A${r},${r} 0 0 1 ${(cx + r * Math.cos(a1)).toFixed(2)},${(cy + r * Math.sin(a1)).toFixed(2)}` });
+    g.arcs.appendChild(a); return a;
+  });
+  const dots = Array.from({ length: 8 }, (_, i) => { const d = el('circle', { r: 3, fill: i % 3 === 1 ? '#F6C453' : '#5B93FF' }); g.dots.appendChild(d); return d; });
+  const meter = Array.from({ length: 7 }, (_, i) => { const b = el('rect', { x: 180 + (i - 3) * 8.2 - 2, width: 4, rx: 2, fill: i % 3 === 1 ? '#F6C453' : '#71A3FF' }); g.meter.appendChild(b); return b; });
+
+  const op = (e, o) => e.setAttribute('opacity', clamp01(o).toFixed(3));
+  const tf = (e, s) => e.setAttribute('transform', s);
+  const drawOn = (e, p) => { e.style.strokeDashoffset = (1 - clamp01(p)).toFixed(4); op(e, p > 0.002 ? 1 : 0); };
+  const grow = (e, p) => { op(e, clamp01(p * 3)); tf(e, about(149, 0, `scale(${lerp(.25, 1, E.out(p)).toFixed(3)} 1)`)); };
+
+  function draw(t) {
+    const p = concept.pose(t);
+
+    // camera
+    tf(g.world, `translate(${p.cam.vx} ${p.cam.vy}) scale(${p.cam.s.toFixed(4)}) translate(-180 -430)`);
+
+    // the room
+    op(g.stage, p.stage.o); tf(g.stage, about(180, 330, `scale(${p.stage.s.toFixed(4)})`));
+    op(g.board, p.board.o); tf(g.board, `translate(0 ${p.board.y.toFixed(2)})`);
+    const d = p.board.draw;
+    drawOn(g.pie, seg(d, 0, .3)); drawOn(g.pieL, seg(d, .26, .4)); op(g.wedge, seg(d, .36, .5));
+    drawOn(g.l1, seg(d, .38, .55)); drawOn(g.l2, seg(d, .5, .65)); drawOn(g.l3, seg(d, .6, .73));
+    drawOn(g.curve, seg(d, .66, .97));
+    const dotIn = E.back(seg(d, .93, 1), 2.6); op(g.dot, dotIn > 0 ? 1 : 0); tf(g.dot, about(188, 244, `scale(${Math.max(0, dotIn).toFixed(3)})`));
+    tf(g.hand, about(311, 161, `rotate(${(t * 0.02).toFixed(2)})`));
+
+    // the teacher
+    const talk = seg(t, p.speak[0], p.speak[0] + 140) * (1 - seg(t, p.speak[1], p.speak[1] + 180));
+    op(g.teacher, p.teacher.o); tf(g.teacher, `translate(${p.teacher.x.toFixed(2)} 0)`);
+    tf(g.arm, about(259, 230, `rotate(${(p.arm + talk * 2.6 * Math.sin(t / 210)).toFixed(2)})`));
+    op(g.mouth, talk > 0.02 ? 1 : 0); op(g.smile, talk > 0.02 ? 0 : 1);
+    g.mouth.setAttribute('ry', (0.9 + 1.7 * Math.abs(Math.sin(t / 95))).toFixed(2));
+
+    // the pupils
+    tf(g.left, `translate(0 ${p.left.toFixed(2)})`); tf(g.far, `translate(0 ${p.far.toFixed(2)})`); tf(g.right, `translate(0 ${p.right.toFixed(2)})`);
+
+    // the words: arcs at the mouth, dots travelling to the phone
+    arcs.forEach((a, i) => { const ph = ((t - p.speak[0]) / 560 - i * 0.2) % 1; op(a, ph > 0 ? talk * Math.sin(Math.PI * ph) * (1 - i * 0.18) : 0); });
+    dots.forEach((dot, i) => {
+      const local = t - p.speak[0] - i * 110, launched = p.speak[0] + i * 110 + Math.floor(local / 880) * 880;
+      if (local < 0 || launched > p.speak[1]) { op(dot, 0); return; }
+      const u = (local % 880) / 880, [x, y] = bez(E.inOut(u) * .35 + u * .65);
+      dot.setAttribute('cx', x.toFixed(2)); dot.setAttribute('cy', y.toFixed(2));
+      dot.setAttribute('r', (2.6 + 1.7 * Math.sin(Math.PI * u)).toFixed(2));
+      op(dot, Math.min(seg(u, 0, .14), 1 - seg(u, .86, 1)));
+    });
+
+    // the phone
+    op(g.phone, p.phone.o); tf(g.phone, `translate(0 ${p.phone.y.toFixed(2)}) ${about(180, 472, `rotate(${p.phone.r.toFixed(2)})`)}`);
+    op(g.body, p.bodyO); tf(g.body, about(180, 430, `scale(${p.bodyS.toFixed(4)})`));
+    const L = seg(t, p.listenFrom, p.listenFrom + 220) * (1 - seg(t, p.speak[1] + 520, p.speak[1] + 800));
+    [[g.lid1, 43, 19, 0], [g.lid2, 50, 18.5, 2.1], [g.lid3, 57, 19, 4.2]].forEach(([e, px, py, f]) =>
+      tf(e, about(px, py, `scale(1 ${(1 + L * 0.8 * Math.sin(t / 110 + f)).toFixed(3)})`)));
+    const b = seg(t, p.blinkAt, p.blinkAt + 230), lid = b > 0 && b < 1 ? 1 - 0.86 * Math.sin(Math.PI * b) : 1;
+    tf(g.eyes, about(50, 51.3, `scale(1 ${lid.toFixed(3)})`));
+    op(g.meter, p.meterO);
+    meter.forEach((bar, i) => {
+      const h = 4 + L * (4 + 9 * Math.abs(Math.sin(t / 150 + i * 1.7)) * (0.55 + 0.45 * Math.sin(t / 330 + i * 0.9)));
+      bar.setAttribute('y', (468 - h / 2).toFixed(2)); bar.setAttribute('height', h.toFixed(2));
+    });
+    grow(g.n0, p.notes[0]); grow(g.n1, p.notes[1]); grow(g.n2, p.notes[2]); grow(g.n3, p.notes[3]);
+    [g.t0, g.t1, g.t2, g.t3].forEach((line, i) => { const q = p.script[i]; op(line, q > 0 ? 1 : 0); tf(line, about(149, 0, `scale(${q.toFixed(3)} 1)`)); });
+    op(g.badge, p.badge > 0 ? 1 : 0); tf(g.badge, `translate(224 388) scale(${Math.max(0, p.badge).toFixed(3)})`);
+
+    // the card of notes
+    if (p.card) {
+      const k = E.back(p.card.pop, 1.5);
+      op(g.card, seg(p.card.pop, 0, .25));
+      tf(g.card, `translate(${lerp(-62, 0, k).toFixed(2)} ${lerp(-6, 0, k).toFixed(2)}) ${about(259, 506, `rotate(${lerp(-10, 6, k).toFixed(2)}) scale(${lerp(.55, 1, k).toFixed(3)})`)}`);
+      [g.c0, g.c1, g.c2, g.c3].forEach((row, i) => {
+        const q = p.card.rows[i]; op(row, clamp01(q * 3));
+        tf(row, about(236, 0, `scale(${lerp(.3, 1, E.out(q)).toFixed(3)} 1)`));
+        const chip = row.querySelector('[data-chip]');
+        if (chip) { const c = E.back(seg(q, .55, 1), 2.2); chip.setAttribute('transform', about(289.5, 498.5 + (i - 1) * 14, `scale(${Math.max(0, c).toFixed(3)})`)); }
+      });
+    } else op(g.card, 0);
+
+    // Android's own splash logo, fading as the scene arrives
+    op(g.sys, p.sys); tf(g.sys, `translate(180 372) scale(${(1.277 * lerp(.86, 1, p.sys)).toFixed(4)}) translate(-50 -49.5)`);
+
+    // the name
+    op(g.word, p.word.o); tf(g.word, `translate(0 ${p.word.y.toFixed(2)})`);
+
+    // leaving: fade into the app
+    const x = toApp.checked ? E.inOut(seg(t, concept.D + HOLD, concept.D + HOLD + EXIT)) : 0;
+    svg.style.opacity = (1 - x).toFixed(3); svg.style.transform = `scale(${(1 + 0.06 * x).toFixed(4)})`;
+
+    range.value = Math.min(t, concept.D + HOLD); out.textContent = `${Math.round(Math.min(t, concept.D + HOLD))} ms`;
+  }
+
+  const player = { t: -PRE, playing: false, draw, end: concept.D + HOLD + EXIT + APP,
+    replay() { this.t = -PRE; this.playing = true; },
+    seek(ms) { this.t = ms; this.playing = false; draw(ms); } };
+  host.querySelector('.device').addEventListener('click', () => player.replay());
+  range.addEventListener('input', () => player.seek(+range.value));
+  draw(player.t);
+  return player;
+}
+
+/* ---------- page ---------- */
+const main = document.getElementById('main'), toApp = document.getElementById('toApp');
+const only = new URLSearchParams(location.search).get('only');
+const players = CONCEPTS.filter(c => !only || c.id === only).map((c, i) => { const host = document.createElement('section'); host.className = 'concept' + (c.id === 'B' ? ' pick' : ''); main.appendChild(host); return makePlayer(host, c, i); });
+
+let last = performance.now();
+function frame(now) {
+  const dt = Math.min(64, now - last) * +document.getElementById('speed').value; last = now;
+  for (const pl of players) if (pl.playing) {
+    pl.t += dt;
+    if (pl.t >= pl.end) { if (document.getElementById('loop').checked) pl.t = -PRE; else { pl.t = pl.end; pl.playing = false; } }
+    pl.draw(pl.t);
+  }
+  requestAnimationFrame(frame);
+}
+document.getElementById('playAll').addEventListener('click', () => players.forEach(p => p.replay()));
+toApp.addEventListener('change', () => players.forEach(p => p.draw(p.t)));
+window.seekAll = ms => players.forEach(p => p.seek(ms));          // for stepping through frames from a script
+if (!new URLSearchParams(location.search).has('still')) players.forEach(p => p.replay());
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

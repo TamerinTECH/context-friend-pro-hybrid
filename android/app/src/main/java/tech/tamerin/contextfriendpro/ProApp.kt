@@ -44,11 +44,17 @@ class ProApp: Application() {
             override fun onActivityDestroyed(activity: Activity) {}
         })
     }
-    fun refreshHybrid() {scope.launch(Dispatchers.IO) {
-        runCatching {hybridConfig.value=Hybrid.refreshConfig()}
-        runCatching {signedIn.value=Hybrid.signIn()!=null}
-        runCatching {nano.value=Hybrid.nanoState()}
-    }}
+    fun refreshHybrid() {
+        // Gemini Nano first and on its own: the setup screens choose between Nano and the 3.3 GB ContextFriend engine
+        // from this state, so it must not wait for Remote Config and sign-in over the network. Checked again afterwards
+        // with the model option from Remote Config.
+        scope.launch(Dispatchers.IO) {runCatching {nano.value=Hybrid.nanoState()}}
+        scope.launch(Dispatchers.IO) {
+            runCatching {hybridConfig.value=Hybrid.refreshConfig()}
+            runCatching {signedIn.value=Hybrid.signIn()!=null}
+            runCatching {nano.value=Hybrid.nanoState()}
+        }
+    }
     fun changed() {generation.value++}
 
     /**

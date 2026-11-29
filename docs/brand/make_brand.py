@@ -116,6 +116,15 @@ def vd_silhouette(color):
     return f'        <path android:fillColor="{color}" android:fillType="evenOdd" android:pathData="{SILHOUETTE}" />\n'
 
 
+SPLASH_SCALE = 1.46   # dp per logo unit: the logo is 131 dp wide. Splash.kt draws it at the same size and place.
+
+
+def splash_icon():
+    """Android 12+ splash icon without a background: a 288 dp drawing of which the middle 192 dp circle is shown."""
+    return vd(288, 288, 288, 288, vd_group(SPLASH_SCALE, 144 - CENTER_X * SPLASH_SCALE, 144 - CENTER_Y * SPLASH_SCALE, vd_color_paths()),
+              "Splash icon: the logo, still, in the middle. The splash scene (Splash.kt) starts from it.")
+
+
 def main():
     # SVG masters
     logo_svg = os.path.join(BRAND, "contextfriend-logo.svg")
@@ -161,6 +170,7 @@ def main():
           vd(24, 24, 24, 24, vd_group(n, 12 - CENTER_X * n, 12 - CENTER_Y * n, vd_silhouette("#FFFFFFFF")), "Notification icon: white silhouette."))
     write(os.path.join(RES, "drawable", "logo.xml"),
           vd(100, 100, 100, 100, vd_group(1.0, 0, 50 - CENTER_Y, vd_color_paths()), "Full-colour logo for in-app use."))
+    write(os.path.join(RES, "drawable", "splash_icon.xml"), splash_icon())
     adaptive = ('<?xml version="1.0" encoding="utf-8"?>\n<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">\n'
                 '    <background android:drawable="@color/ic_launcher_background" />\n'
                 '    <foreground android:drawable="@drawable/ic_launcher_foreground" />\n'

@@ -42,8 +42,10 @@ engine path judges will see most). Note **OK** or what went wrong for each step;
 1. On the phone, open the landing page → **Download for Android** → open the file → allow your browser to
    install apps → Install. Play Protect may warn about an app from outside the Play Store: note the exact
    message, then install anyway.
-2. Open the app. Expected: a white splash where the logo pops in, its sound bars move, the eyes blink,
-   then it fades into the app (about one second).
+2. Open the app **from its launcher icon**. Expected: the logo on white, then a classroom pops up (board,
+   teacher, three pupils), a phone with the ContextFriend face jumps in, its level bars move, three notes
+   tick in, a green shield appears, the name fades in and the app opens. About 3.5 s; a tap skips it; no
+   jump between the logo and the scene.
 3. Welcome, step 1 (moving level bars) → **Next**; step 2 (shield) → **Next**; step 3 lists speech to
    text, speakers and notes. Tap **How local AI works on this phone**: the guide opens; back returns.
 4. **Get this phone ready** → **Download** (120 MB, Wi-Fi). Expected: progress, then "This phone is
@@ -51,7 +53,7 @@ engine path judges will see most). Note **OK** or what went wrong for each step;
 
 **B. Recording and the notification** (5 minutes)
 
-5. **New recording** → title "Device test" → tick that everyone knows → **Start recording**. Speak, or
+5. **New recording** → title "Device test" → **Parent–teacher** → tick that everyone knows → **Start recording**. Speak, or
    play the demo script from the PC. Expected: level bars move, "The microphone is picking up sound",
    **Sound heard** counts up.
 6. Press Home. Expected: a "Recording" notification with a running timer, **Pause** and **Finish**, in the
@@ -92,7 +94,7 @@ engine path judges will see most). Note **OK** or what went wrong for each step;
 
 15. **Settings → Language → Deutsch**, then **עברית**: the main screens read correctly; Hebrew is
     right-to-left.
-16. **Lesson** (optional, 5 minutes): **New recording** → Summary style **Lesson** → read a short explanation
+16. **Lesson** (optional, 5 minutes): **New recording** → **Lesson** → read a short explanation
     (for example the water cycle) and give homework. Expected: a summary for pupils with the topic, key ideas
     and the homework as a task, no pupil names; **Share summary → Another app** opens the share sheet.
 

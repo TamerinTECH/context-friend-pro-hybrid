@@ -12,6 +12,7 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -120,20 +121,26 @@ val PagePadding = 20.dp
     }
 }
 
+/** True in Simple mode (the default): only the recommended options, larger buttons. */
+val LocalSimple = staticCompositionLocalOf { true }
+
+@Composable private fun buttonHeight() = if (LocalSimple.current) 60.dp else 52.dp
+@Composable private fun buttonText() = if (LocalSimple.current) MaterialTheme.typography.titleMedium else MaterialTheme.typography.labelLarge
+
 @Composable fun PrimaryButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true,
                               icon: ImageVector? = null, container: Color = Brand.Primary, content: Color = Color.White) {
-    Button(onClick = onClick, enabled = enabled, modifier = modifier.fillMaxWidth().heightIn(min = 52.dp),
+    Button(onClick = onClick, enabled = enabled, modifier = modifier.fillMaxWidth().heightIn(min = buttonHeight()),
         shape = RoundedCornerShape(16.dp), colors = ButtonDefaults.buttonColors(containerColor = container, contentColor = content)) {
-        if (icon != null) { Icon(icon, null, Modifier.size(20.dp)); Spacer(Modifier.width(8.dp)) }
-        Text(text, style = MaterialTheme.typography.labelLarge)
+        if (icon != null) { Icon(icon, null, Modifier.size(22.dp)); Spacer(Modifier.width(8.dp)) }
+        Text(text, style = buttonText())
     }
 }
 
 @Composable fun SecondaryButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true, icon: ImageVector? = null) {
-    OutlinedButton(onClick = onClick, enabled = enabled, modifier = modifier.fillMaxWidth().heightIn(min = 52.dp),
+    OutlinedButton(onClick = onClick, enabled = enabled, modifier = modifier.fillMaxWidth().heightIn(min = buttonHeight()),
         shape = RoundedCornerShape(16.dp), border = BorderStroke(1.dp, if (enabled) Brand.Primary else Brand.Divider)) {
-        if (icon != null) { Icon(icon, null, Modifier.size(20.dp)); Spacer(Modifier.width(8.dp)) }
-        Text(text, style = MaterialTheme.typography.labelLarge)
+        if (icon != null) { Icon(icon, null, Modifier.size(22.dp)); Spacer(Modifier.width(8.dp)) }
+        Text(text, style = buttonText())
     }
 }
 

@@ -64,7 +64,9 @@ fun validId(s: String): Boolean = runCatching { UUID.fromString(s).toString() ==
     /** Off by default (FLAG_SECURE). On lets the user share the screen or record a demo. */
     val allowScreenCapture: Boolean = false,
     /** The first-launch introduction was shown (Welcome.kt). */
-    val onboarded: Boolean = false)
+    val onboarded: Boolean = false,
+    /** Advanced mode shows every option. Simple mode (the default) shows only the recommended ones, with large buttons. */
+    val advanced: Boolean = false)
 
 fun cosine(a: List<Float>, b: List<Float>): Float {
     if(a.size != b.size || a.isEmpty()) return -1f

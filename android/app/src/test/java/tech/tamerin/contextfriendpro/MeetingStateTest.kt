@@ -130,4 +130,20 @@ class MeetingStateTest {
     @Test fun speakerProgressCountsMinuteWindows() {
         assertEquals(120_000L, Session(title = "t", durationMs = 300_000, stages = mapOf("speakers" to Stage("running", completedWindows = 2))).speakersMs())
     }
+
+    @Test fun setupWaitsForTheNanoCheckInsteadOfDownloadingGemma() {
+        assertTrue(nanoMayCover("en", "AUTO", NanoState.UNKNOWN))
+        assertTrue(nanoMayCover("en", "AUTO", NanoState.AVAILABLE))
+        assertTrue(nanoMayCover("en", "AUTO", NanoState.DOWNLOADABLE))
+        assertFalse(nanoMayCover("en", "AUTO", NanoState.UNAVAILABLE))
+        assertFalse(nanoMayCover("de", "AUTO", NanoState.UNKNOWN))
+        assertFalse(nanoMayCover("en", "GEMMA_LOCAL", NanoState.UNKNOWN))
+        assertEquals("prepare_checking_nano", notesLineKey(true, NanoState.UNKNOWN))
+        assertEquals("summary_writing_nano", notesLineKey(true, NanoState.AVAILABLE))
+        assertEquals("summary_writing_gemma", notesLineKey(false, NanoState.UNAVAILABLE))
+    }
+
+    @Test fun simpleModeIsTheDefault() {
+        assertFalse(Preferences().advanced)
+    }
 }

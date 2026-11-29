@@ -88,8 +88,9 @@ import java.util.concurrent.atomic.AtomicBoolean
                     fun item(key: String, enabled: Boolean = true, color: Color = Color.Unspecified, action: () -> Unit) =
                         @Composable { DropdownMenuItem(text = { Text(t(key), color = if (enabled) color else Color.Unspecified) }, enabled = enabled,
                             onClick = { menu = false; action() }) }
+                    val simple = LocalSimple.current
                     item("rename", !busy) { dialog = "rename" }()
-                    if (!s.received) DropdownMenuItem(text = { Text(t("menu_format") + ": " + t("template_${s.template}")) }, enabled = !locked,
+                    if (!s.received && !simple) DropdownMenuItem(text = { Text(t("menu_format") + ": " + t("template_${s.template}")) }, enabled = !locked,
                         onClick = { menu = false; dialog = "format" })
                     if (!s.received && s.audioRetained && s.hasSpeech() && content) item("menu_regenerate", canProcess) { regenerate() }()
                     if (cloudEligible && content) item("menu_cloud", !locked) { onCloud() }()
@@ -97,9 +98,9 @@ import java.util.concurrent.atomic.AtomicBoolean
                         DropdownMenuItem(text = { Text(t("menu_previous") + " · " + originLabel(ui, previous.notes)) }, enabled = !locked,
                             onClick = { menu = false; ui.act { app.vault.update(s.id) { it.restorePrevious() } } })
                     }
-                    if (s.audioRetained && s.durationMs > 0 && !s.received) item(if (playing) "stop_playback" else "play_recording", recordingId == null) { play() }()
+                    if (s.audioRetained && s.durationMs > 0 && !s.received && !simple) item(if (playing) "stop_playback" else "play_recording", recordingId == null) { play() }()
                     HorizontalDivider()
-                    if (s.audioRetained && !s.received) item("delete_audio", !locked) { dialog = "delete_audio" }()
+                    if (s.audioRetained && !s.received && !simple) item("delete_audio", !locked) { dialog = "delete_audio" }()
                     item("delete_meeting", !locked, Brand.Error) { dialog = "delete" }()
                 }
             }
