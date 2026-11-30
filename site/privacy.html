@@ -124,8 +124,8 @@
   <p>If you share notes as an encrypted link, the phone encrypts the notes (XChaCha20-Poly1305) and stores the
     ciphertext in Google Cloud Firestore in the EU. The key is only in the link or QR code that you pass on, so
     neither we nor Google can read the notes. The ciphertext is deleted automatically after its 7 days have
-    passed (the deletion can take up to a day), and you can delete a link earlier in the app. Only the text of
-    the notes is shared: never the audio, the transcript or voice profiles.</p>
+    passed (the deletion can take up to a day). Only the text of the notes is shared: never the audio, the
+    transcript or voice profiles.</p>
 
   <h3>3.4 Technical data for the two cloud functions</h3>
   <p>To protect these functions from misuse, the app uses the following Firebase services of Google:</p>
@@ -172,7 +172,7 @@
   <h2>7. How long data is kept</h2>
   <ul>
     <li>Data on your phone: until you delete it or uninstall the app.</li>
-    <li>Encrypted links: 7 days, or until you delete the link.</li>
+    <li>Encrypted links: 7 days.</li>
     <li>Text sent for improved notes: not stored by us.</li>
     <li>The anonymous sign-in identifier: until you uninstall the app or clear its data; we remove unused
       identifiers from time to time.</li>
