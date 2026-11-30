@@ -25,7 +25,7 @@ only with names replaced.
 
 ContextFriend Pro started as an offline meeting recorder prototype written between 27 Oct and 6 Nov 2026: encrypted on-device recording, transcription with whisper.cpp, speaker separation with sherpa-onnx, notes from Gemma 4 through llama.cpp, review and approval, and phone-to-phone sharing. It had no Firebase, no Gemini Nano, no cloud and no Firebase AI Logic, and it was never public. It is imported unchanged as the first commit of the repository and disclosed in docs/PRE_EXISTING.md.
 
-Built during the submission period (every later commit, listed by date in CHANGELOG.md): Firebase AI Logic hybrid inference (Gemini Nano 4 on the phone with ONLY_ON_DEVICE, Gemini on Vertex AI in the EU with ONLY_IN_CLOUD), the routing policy, the on-device pseudonymiser, "Review what you send" with consent and putting the names back, the "where it ran" badge from inferenceSource and the privacy log, App Check with Play Integrity, Authentication, Remote Config, end-to-end encrypted Firestore links, background processing with progress, school meeting and lesson summary styles, the redesigned interface in English, German and Hebrew, the first-launch introduction and local AI guide, CI and 98 unit tests.
+Built during the submission period (every later commit, listed by date in CHANGELOG.md): Firebase AI Logic hybrid inference (Gemini Nano 4 on the phone with ONLY_ON_DEVICE, Gemini on Vertex AI in the EU with ONLY_IN_CLOUD), the routing policy, the on-device pseudonymiser, "Review what you send" with consent and putting the names back, the "where it ran" badge from inferenceSource and the privacy log, App Check with Play Integrity, Authentication, Remote Config, end-to-end encrypted Firestore links, background processing with progress, school meeting and lesson summary styles, the redesigned interface in English, German and Hebrew with a Simple and an Advanced mode, the first-launch introduction and local AI guide, CI and 106 unit tests.
 
 **Which platform(s):** Android
 
@@ -76,6 +76,7 @@ ContextFriend Pro records a meeting and turns it into notes the teacher can chec
 - **Lessons, too.** The teacher records a lesson (after telling the class) and later sends the pupils a summary: the topics, key ideas as explained, examples and homework. The lesson format writes for the pupils and never names a pupil. After the teacher has reviewed it, the summary goes out through any messenger or e-mail, or as an encrypted link.
 - **It shows where every result ran**, from Firebase AI Logic's `inferenceSource`, and keeps a privacy log with metadata only, never content.
 - Notes are made in the background with an honest percentage, and can be shared phone to phone or through an end-to-end encrypted link.
+- **Simple by default.** Simple mode shows only the essentials: one question, "What are you recording?", a consent check and a large record button. Advanced mode brings back every option.
 
 ## How we built it
 
@@ -95,7 +96,7 @@ $$\text{RTF} = \frac{t_\text{processing}}{t_\text{audio}} \approx 0.25\text{–}
 $$p = 0.65\,p_\text{speech} + 0.25\,p_\text{speakers} + 0.10\,p_\text{notes}$$
 
   Speech and speakers run in a foreground service and continue with the screen off. A meeting cut off by a killed app continues from its saved progress.
-- Kotlin and Jetpack Compose, an English, German and Hebrew (right-to-left) interface, and 98 unit tests on synthetic data that run in CI on every push.
+- Kotlin and Jetpack Compose, an English, German and Hebrew (right-to-left) interface, and 106 unit tests on synthetic data that run in CI on every push.
 
 ## Challenges we ran into
 
