@@ -88,6 +88,8 @@ Based on the design review in [design/](design/README.md):
 
 ## Submission day (30 Nov)
 
+- **Submitted on Devpost** as "ContextFriend Pro: Classroom Memory in Your Pocket"
+  ([confirmation](devpost-submitted-2026-11-30.png)).
 - Release 1.0.0 (build 12) on GitHub; the landing page download serves it.
 - Phone run on a fresh install of the release build: setup, recording, Gemini Nano notes, offline notes, cloud
   notes through Play Integrity, encrypted link, privacy log, Simple and Advanced mode ([TEST_REPORT.md](TEST_REPORT.md)).

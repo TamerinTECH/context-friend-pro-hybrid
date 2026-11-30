@@ -1,11 +1,14 @@
-# Next steps to the submission
+# After the submission
 
-Status: **Monday 30 November 2026, 11:30 Berlin time.** Deadline: **today, 23:00 Berlin** (14:00 PT).
-Our target: submitted by **18:00**. Only the first three minutes of the video are judged, and commits pushed
-after 23:00 are not judged.
+Status: **Monday 30 November 2026, 11:40 Berlin time. The entry is submitted.** Devpost shows
+"ContextFriend Pro: Classroom Memory in Your Pocket" as *Submitted*, five of five steps
+([confirmation](devpost-submitted-2026-11-30.png)). The submission can still be edited until the deadline,
+**today, 23:00 Berlin** (14:00 PT); commits pushed after that are not judged. Judging runs from 10 to
+16 December.
 
-Live now:
+Live:
 
+- Devpost: https://devpost.com/software/contextfriend-pro-private-ai-meeting-notes-for-teachers
 - Demo video: **https://youtu.be/Otd7ukxhbb8** (public, on the TamerinTECH GmbH channel)
 - Landing page: **https://tamerintech.github.io/context-friend-pro-hybrid/**
 - APK: **https://github.com/TamerinTECH/context-friend-pro-hybrid/releases/latest** (release 1.0.0, build 12,
@@ -13,34 +16,30 @@ Live now:
 - Privacy policy: https://tamerintech.github.io/context-friend-pro-hybrid/privacy.html
 - Repository: https://github.com/TamerinTECH/context-friend-pro-hybrid
 
-## Done today
+## Done on submission day
 
 - Release 1.0.0 published; phone run on a fresh install of that build ([TEST_REPORT.md](TEST_REPORT.md)).
-- Demo video cut (2:05, "Classroom Memory in Your Pocket") with captions in the picture, a subtitle file and
-  the YouTube title and description ([VIDEO_SCRIPT.md](VIDEO_SCRIPT.md) says how it was made).
-- Devpost gallery images, Google Play screenshots, Pixel screenshots on the landing page and in the README.
-- Privacy policy page; Google Play guide ([PLAY_STORE.md](PLAY_STORE.md)).
-- History scanned for keys, tokens and machine paths: clean.
-- **Devpost draft filled in** under the name "ContextFriend Pro: Classroom Memory in Your Pocket": story,
-  tags, the three "Try it out" links, platform Android, the answers for the judges with the testing
-  instructions, the thumbnail, ten gallery images with captions and the video link. [DEVPOST.md](DEVPOST.md)
-  is a copy of what is in the form. Four of five steps are complete; missing: the terms checkbox and Submit.
-- The video is on YouTube, and its link is on the landing page, in the README and in the Devpost draft.
+- Demo video (2:05, "Classroom Memory in Your Pocket") on YouTube ([VIDEO_SCRIPT.md](VIDEO_SCRIPT.md) says how
+  it was made); its link is on the landing page, in the README and on Devpost.
+- Devpost: story, tags, three "Try it out" links, platform Android, the answers for the judges with the
+  testing instructions, thumbnail, ten gallery images with captions, video. [DEVPOST.md](DEVPOST.md) is a copy
+  of what was entered.
 - README, landing page and gallery follow the same line: classroom memory, lessons first, meetings too.
   A fictional lesson to read aloud is in [demo/lesson-water-cycle.md](demo/lesson-water-cycle.md).
+- Privacy policy page; Google Play guide ([PLAY_STORE.md](PLAY_STORE.md)); Play screenshots.
+- History scanned for keys, tokens and machine paths on the last commit: clean.
 
 ## Left to do
 
 | Who | What |
 |---|---|
-| **Ron** | **Devpost** (by 18:00): the draft is complete. Read the preview once, tick the terms checkbox, **Submit**, and save a screenshot of the confirmation in `docs/` |
 | **Ron** | **Google Play**, any time: the steps and texts are in [PLAY_STORE.md](PLAY_STORE.md). A first review takes days, so the APK stays the judges' download |
 | **Ron** | Confirm that the €10 budget alert exists on the billing account |
 | **Ron** | Delete the App Check **debug tokens** (Firebase console → App Check → Apps → Manage debug tokens). The release build does not use them |
-| Agent | After the submission: remove the demo recording and the names to protect from the Pixel |
+| Agent or Ron | Remove the demo recording and the names to protect from the Pixel (the phone was not connected when the entry was submitted) |
 
-Keep everything online until the judging ends on **16 December**: the release, the landing page and the
-Firebase project with billing.
+Keep everything online until the judging ends on **16 December**: the release, the landing page, the video
+and the Firebase project with billing.
 
 ## If a judge reports a problem
 

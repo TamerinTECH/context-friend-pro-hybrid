@@ -17,7 +17,7 @@ would be sent, and the answer is put back together on the phone.
 > (Android 12+, free, no account). The native recorder in the first commit is disclosed pre-existing
 > work ([docs/PRE_EXISTING.md](docs/PRE_EXISTING.md)); everything after it was built during the
 > submission period ([CHANGELOG.md](CHANGELOG.md)). Phone checks on a Pixel 11 Pro are reported in
-> [docs/TEST_REPORT.md](docs/TEST_REPORT.md); what is left before the submission is in
+> [docs/TEST_REPORT.md](docs/TEST_REPORT.md); the entry was submitted on 30 November 2026, and what is live is in
 > [docs/NEXT_STEPS.md](docs/NEXT_STEPS.md).
 
 <img src="docs/screenshots/devpost/02-after-the-bell.png" width="760" alt="In class the phone records the lesson; after the bell Gemini Nano writes a summary with sources and the teacher checks it; at home pupils catch up">

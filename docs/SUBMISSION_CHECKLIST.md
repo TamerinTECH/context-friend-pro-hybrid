@@ -26,7 +26,8 @@ Judging 10–16 Dec; the app and the Firebase project stay free and available un
 - [x] Video URL in the Devpost draft (30 Nov); four of five steps complete.
 - [ ] Google Play: test track, then production (PLAY_STORE.md). Not needed for the submission.
 - [ ] Delete the App Check debug tokens.
-- [ ] Submit and save a screenshot of the confirmation in `docs/`.
+- [x] Submitted on 30 Nov; Devpost shows "Submitted", five of five steps
+      ([confirmation](devpost-submitted-2026-11-30.png)).
 
 ## Agent (in the repo)
 

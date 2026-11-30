@@ -1,7 +1,8 @@
 # Pending
 
-Status: **Monday 30 November 2026, 11:30 Berlin time.** The day-by-day plan and the device test script are in **[NEXT_STEPS.md](NEXT_STEPS.md)**. Deadline: **Monday 30 November, 23:00 Berlin**
-(internal target 18:00). Judging 10–16 December; the app and the Firebase project stay available until
+Status: **Monday 30 November 2026, 11:40 Berlin time. The entry is submitted on Devpost.** What is live and what
+is left is in **[NEXT_STEPS.md](NEXT_STEPS.md)**. The submission can be edited until **Monday 30 November, 23:00 Berlin**.
+Judging 10–16 December; the app and the Firebase project stay available until
 16 December. What is finished is in [DONE.md](DONE.md).
 
 ## Ron (only you can do these)
@@ -16,9 +17,8 @@ Status: **Monday 30 November 2026, 11:30 Berlin time.** The day-by-day plan and 
 6. **Logo:** confirm the vector redraw in [brand/](brand/README.md), or send the original SVG or AI file
    and I swap it in.
 7. **Review the redesign screenshots** (`D:\work\TamerinTECH\screenshots\contextfriend-pro-redesign-2026-11-25\`).
-8. **Devpost:** the draft is complete, with the video (https://youtu.be/Otd7ukxhbb8, public since 30 Nov), texts,
-   links, thumbnail and gallery (see [DEVPOST.md](DEVPOST.md)). Read the preview, tick the terms checkbox, submit,
-   and save the confirmation.
+8. ~~Devpost~~ **submitted 30 Nov**, with the video (https://youtu.be/Otd7ukxhbb8), texts, links, thumbnail and
+   gallery (see [DEVPOST.md](DEVPOST.md); [confirmation](devpost-submitted-2026-11-30.png)).
 9. **Google Play:** a test track, then production ([PLAY_STORE.md](PLAY_STORE.md)). After the first upload, add
    the Play app signing SHA-256 to the Firebase Android app.
 10. **Delete the App Check debug tokens** in the Firebase console.

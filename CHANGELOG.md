@@ -5,6 +5,7 @@ Hackathon work for #BuildHybridAI 2026. The first commit is disclosed pre-existi
 
 ## 2026-11-30
 
+- **Submitted to #BuildHybridAI 2026 on Devpost** as "ContextFriend Pro: Classroom Memory in Your Pocket".
 - **Release 1.0.0** (build 12) on GitHub, signed with the upload key, with checksums. The landing page's
   download serves it.
 - **Demo video** (2:05, "Classroom Memory in Your Pocket"): the release build on the Pixel 11 Pro, filmed with

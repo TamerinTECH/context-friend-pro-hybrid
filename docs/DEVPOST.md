@@ -1,8 +1,9 @@
 # Devpost submission: the texts as entered
 
 > A copy of what is in the Devpost form for #BuildHybridAI 2026, kept here so the claims can be checked
-> against the repository. Status 30 Nov 2026: saved as a draft; the video link is still missing. Ron
-> submits. Everything claimed here must match the running app and the video.
+> against the repository. **Submitted on 30 Nov 2026**:
+> https://devpost.com/software/contextfriend-pro-private-ai-meeting-notes-for-teachers. Everything claimed
+> here must match the running app and the video.
 
 **Project name:** ContextFriend Pro: Classroom Memory in Your Pocket
 
