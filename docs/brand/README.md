@@ -19,7 +19,7 @@ PNGs are rendered with headless Chrome; no extra Python packages are needed.
 | `png/contextfriend-logo-{48,96,192,512,1024}.png` | Transparent PNGs |
 | `png/play-icon-512.png` | Google Play app icon |
 | `png/play-feature-graphic-1024x500.png` | Google Play feature graphic |
-| `png/devpost-thumbnail-1200x800.png` | Devpost project thumbnail (3:2) |
+| `png/devpost-thumbnail-1200x800.png` | Plain logo card (3:2). The thumbnail on Devpost is the illustrated one, [../screenshots/devpost/thumbnail.png](../screenshots/devpost/thumbnail.png) |
 | `devpost-thumbnail.svg`, `play-feature-graphic.svg` | Sources of the two images above |
 
 Android (written by the same script into `android/app/src/main/res/`):

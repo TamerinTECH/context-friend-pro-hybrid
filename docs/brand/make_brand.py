@@ -137,7 +137,7 @@ def main():
     write(thumb_svg, svg(1200, 800,
         centered(1200, 800, 4.6, cy=300) +
         f'<text x="600" y="590" text-anchor="middle" {FONT} font-size="76" font-weight="700" fill="{NAVY}">ContextFriend Pro</text>'
-        f'<text x="600" y="665" text-anchor="middle" {FONT} font-size="36" fill="#5F6E83">Meeting notes on your phone. The cloud only when you ask.</text>',
+        f'<text x="600" y="665" text-anchor="middle" {FONT} font-size="36" fill="#5F6E83">Classroom memory in your pocket. The cloud only when you ask.</text>',
         background="#F7F8FA"))
     feature_svg = os.path.join(BRAND, "play-feature-graphic.svg")
     write(feature_svg, svg(1024, 500,

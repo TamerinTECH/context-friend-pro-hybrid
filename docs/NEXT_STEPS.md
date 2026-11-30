@@ -1,6 +1,6 @@
 # Next steps to the submission
 
-Status: **Monday 30 November 2026, 09:40 Berlin time.** Deadline: **today, 23:00 Berlin** (14:00 PT).
+Status: **Monday 30 November 2026, 10:20 Berlin time.** Deadline: **today, 23:00 Berlin** (14:00 PT).
 Our target: submitted by **18:00**. Only the first three minutes of the video are judged, and commits pushed
 after 23:00 are not judged.
 
@@ -20,6 +20,12 @@ Live now:
 - Devpost gallery images, Google Play screenshots, Pixel screenshots on the landing page and in the README.
 - Privacy policy page; Google Play guide ([PLAY_STORE.md](PLAY_STORE.md)).
 - History scanned for keys, tokens and machine paths: clean.
+- **Devpost draft filled in** under the name "ContextFriend Pro: Classroom Memory in Your Pocket": story,
+  tags, the three "Try it out" links, platform Android, the answers for the judges with the testing
+  instructions, the thumbnail and ten gallery images with captions. [DEVPOST.md](DEVPOST.md) is a copy of
+  what is in the form. Missing there: the video link, the terms checkbox and Submit.
+- README, landing page and gallery follow the same line: classroom memory, lessons first, meetings too.
+  A fictional lesson to read aloud is in [demo/lesson-water-cycle.md](demo/lesson-water-cycle.md).
 
 ## Left to do
 
@@ -28,7 +34,7 @@ Live now:
 | **Ron** | Watch the video. Changes go back to the agent; the cut is rebuilt in about two minutes |
 | **Ron** | Upload the video to **YouTube** as **Public**, not made for kids, with the `.srt` as English subtitles; send the link |
 | Agent | Put the link on the landing page (`VIDEO_URL` in `site/index.html`), in the README and in [DEVPOST.md](DEVPOST.md); push |
-| **Ron** | **Devpost** (by 18:00): paste the texts from [DEVPOST.md](DEVPOST.md), upload the seven gallery images from [screenshots/devpost/](screenshots/devpost/), add the video link and the three "Try it out" links, the licence link, platform Android, tick the three checkboxes, **Submit**, and save a screenshot of the confirmation in `docs/` |
+| **Ron** | **Devpost** (by 18:00): the draft is complete except for the video. Add the YouTube link under Project details, read the preview once, tick the terms checkbox, **Submit**, and save a screenshot of the confirmation in `docs/` |
 | **Ron** | **Google Play**, any time: the steps and texts are in [PLAY_STORE.md](PLAY_STORE.md). A first review takes days, so the APK stays the judges' download |
 | **Ron** | Confirm that the €10 budget alert exists on the billing account |
 | **Ron** | Delete the App Check **debug tokens** (Firebase console → App Check → Apps → Manage debug tokens). The release build does not use them |

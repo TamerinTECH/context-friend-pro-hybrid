@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ContextFriend Pro</title>
-<meta name="description" content="Meeting notes for teachers, where the conversation never has to leave the phone. Gemini Nano on the device, the cloud only when you ask.">
-<meta property="og:title" content="ContextFriend Pro">
-<meta property="og:description" content="Meeting notes for teachers, where the conversation never has to leave the phone.">
+<meta name="description" content="Classroom memory in your pocket: lessons and school meetings become summaries with sources, written on the phone by Gemini Nano. The cloud only when you ask.">
+<meta property="og:title" content="ContextFriend Pro: Classroom Memory in Your Pocket">
+<meta property="og:description" content="Keep learning after the bell. Lessons and school meetings become summaries with sources, written on the phone.">
 <meta property="og:image" content="assets/og-image.png">
 <link rel="icon" href="assets/icon-192.png">
 <style>
@@ -59,6 +59,9 @@
   .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
   .card h3 { margin: 12px 0 6px; font-size: 19px; }
   .card p { margin: 0; color: var(--muted); font-size: 16px; }
+  .story .card { padding: 14px 14px 22px; }
+  .story img { display: block; width: 100%; border-radius: 12px; aspect-ratio: 3 / 2; }
+  .story h3, .story p { padding: 0 8px; }
   .num { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; background: var(--primary-soft); color: var(--primary); }
 
   .table { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; font-size: 16px; }
@@ -112,9 +115,9 @@
   <div class="wrap hero">
     <div>
       <span class="eyebrow">#BuildHybridAI 2026 · Android</span>
-      <h1>Meeting notes for teachers, where the conversation never has to leave the phone.</h1>
-      <p class="lead">ContextFriend Pro records a parent–teacher conference or a support-plan meeting, turns speech into text,
-        tells the speakers apart and writes notes you can check, all on the phone. Every point links to the moment it was said.
+      <h1>Classroom memory in your pocket.</h1>
+      <p class="lead">Keep learning after the bell. ContextFriend Pro records a lesson or a school meeting, turns speech into text,
+        tells the speakers apart and writes a summary you can check, all on the phone. Every point links to the moment it was said.
         The cloud is used only when you ask for it, and you see exactly what would be sent first.</p>
       <div class="actions">
         <a class="btn primary" href="https://github.com/TamerinTECH/context-friend-pro-hybrid/releases/latest/download/ContextFriendPro.apk">
@@ -130,6 +133,20 @@
       <div class="phone front"><img src="assets/4-summary.png" alt=""></div>
     </div>
   </div>
+
+  <section>
+    <div class="wrap">
+      <h2>Keep learning after the bell</h2>
+      <p class="intro">The worksheet is still there after a lesson. What the teacher explained is much harder to get back.
+        ContextFriend Pro keeps it, on the teacher's phone.</p>
+      <div class="grid3 story">
+        <div class="card"><img src="assets/story-1.jpg" alt="A teacher explains at the board while a phone on the desk listens" loading="lazy"><h3>In class</h3><p>The teacher's phone records the lesson. Speech becomes text on the device.</p></div>
+        <div class="card"><img src="assets/story-2.jpg" alt="An empty classroom; notes drift from the board to the phone" loading="lazy"><h3>After the bell</h3><p>Gemini Nano writes a summary with sources. The teacher checks it before it is shared.</p></div>
+        <div class="card"><img src="assets/story-3.jpg" alt="A pupil at a desk at home with a summary on a phone" loading="lazy"><h3>At home</h3><p>Pupils catch up on what they missed and check the homework.</p></div>
+      </div>
+      <p class="small">Illustrations made with an image model. The phone screens further down are real screenshots.</p>
+    </div>
+  </section>
 
   <section id="how">
     <div class="wrap">

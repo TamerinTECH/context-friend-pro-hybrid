@@ -5,7 +5,7 @@ Judging 10–16 Dec; the app and the Firebase project stay free and available un
 
 ## Ron (external actions; agents never do these)
 
-- [ ] Register for the hackathon on Devpost (entry on behalf of TamerinTECH GmbH, Ron as Representative).
+- [x] Register for the hackathon on Devpost (entry on behalf of TamerinTECH GmbH, Ron as Representative).
 - [x] `npx firebase-tools login` with the TamerinTECH Google account (24 Nov).
 - [x] `gcloud auth login` (24 Nov; the login works, only gcloud's legacy ADC copy could not be written).
 - [x] Firebase console: Blaze and AI Logic (Agent Platform) are on: billing enabled, `aiplatform` and
@@ -19,8 +19,10 @@ Judging 10–16 Dec; the app and the Firebase project stay free and available un
 - [x] Demo video cut by the agent on 30 Nov (VIDEO_SCRIPT.md): the phone records a CC BY talk, the narration
       is a synthetic voice.
 - [ ] Upload the video to YouTube as public with the English subtitle file.
-- [ ] Review DEVPOST.md, paste it into Devpost, add repo URL, video URL, APK link, platform Android, and the
-      seven gallery images from docs/screenshots/devpost/.
+- [x] Devpost draft (30 Nov): story, tags, repository, landing page and APK links, platform Android, the
+      answers for the judges, the thumbnail and ten gallery images from docs/screenshots/devpost/. DEVPOST.md
+      is a copy of the form.
+- [ ] Add the video URL to the Devpost draft.
 - [ ] Google Play: test track, then production (PLAY_STORE.md). Not needed for the submission.
 - [ ] Delete the App Check debug tokens.
 - [ ] Submit and save a screenshot of the confirmation in `docs/`.

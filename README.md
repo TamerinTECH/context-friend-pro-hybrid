@@ -2,11 +2,13 @@
 
 # ContextFriend Pro Hybrid
 
-**Meeting notes for teachers, where the conversation never has to leave the phone.**
+**Classroom memory in your pocket: keep learning after the bell.**
 
-ContextFriend Pro records a school meeting (a parent–teacher conference, a support-plan meeting, a
-counselling conversation), transcribes it, tells the speakers apart and writes sourced notes,
-all on the phone. The notes come from **Gemini Nano through Firebase AI Logic** with
+ContextFriend Pro records a lesson or a school meeting (a parent–teacher conference, a support-plan
+meeting, a counselling conversation), transcribes it, tells the speakers apart and writes a summary
+with sources, all on the phone. A lesson becomes a summary for the pupils that the teacher checks
+before it is shared; a meeting becomes notes of what was said and agreed, where the conversation never
+has to leave the phone. The notes come from **Gemini Nano through Firebase AI Logic** with
 `ONLY_ON_DEVICE`, or from our own Gemma 4 engine for German and Hebrew. The cloud is used only when
 the teacher asks for it: names are replaced on the phone first, the teacher sees the exact text that
 would be sent, and the answer is put back together on the phone.
@@ -17,6 +19,8 @@ would be sent, and the answer is put back together on the phone.
 > submission period ([CHANGELOG.md](CHANGELOG.md)). Phone checks on a Pixel 11 Pro are reported in
 > [docs/TEST_REPORT.md](docs/TEST_REPORT.md); what is left before the submission is in
 > [docs/NEXT_STEPS.md](docs/NEXT_STEPS.md).
+
+<img src="docs/screenshots/devpost/02-after-the-bell.png" width="760" alt="In class the phone records the lesson; after the bell Gemini Nano writes a summary with sources and the teacher checks it; at home pupils catch up">
 
 ## Screens
 

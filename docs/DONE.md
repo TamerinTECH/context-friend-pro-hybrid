@@ -95,6 +95,12 @@ Based on the design review in [design/](design/README.md):
   ([VIDEO_SCRIPT.md](VIDEO_SCRIPT.md)); English subtitles; YouTube title and description.
 - Devpost gallery images ([screenshots/devpost/](screenshots/devpost/)), Google Play screenshots
   ([screenshots/play/](screenshots/play/)), Pixel screenshots on the landing page and in the README.
+- Devpost draft filled in as "ContextFriend Pro: Classroom Memory in Your Pocket" ([DEVPOST.md](DEVPOST.md) is a
+  copy of the form): platform Android only, three "Try it out" links, testing instructions for Simple mode
+  and the Lesson style, thumbnail and ten gallery images with captions. The gallery, the README and the
+  landing page tell the same story: in class, after the bell, at home. Three illustrations were generated
+  with an image model and are marked as such; the phone screens are real screenshots.
+- A fictional lesson to read aloud ([demo/lesson-water-cycle.md](demo/lesson-water-cycle.md)).
 - Privacy policy page on the landing site; Impressum link to the company's legal notice.
 - Google Play guide with the listing texts and the form answers ([PLAY_STORE.md](PLAY_STORE.md)).
 - History scan for keys, tokens and machine paths: clean.

@@ -19,6 +19,12 @@ Hackathon work for #BuildHybridAI 2026. The first commit is disclosed pre-existi
   store screenshots in docs/screenshots/play.
 - Screenshots from the Pixel on the landing page and in the README; Devpost gallery images in
   docs/screenshots/devpost.
+- **One story everywhere: classroom memory.** The Devpost text, the README and the landing page now lead with
+  lessons ("Keep learning after the bell") and treat meetings as the second use. New gallery of ten images
+  and a thumbnail; three illustrations (in class, after the bell, at home) were generated with an image
+  model and are marked as such. docs/DEVPOST.md is a copy of the Devpost form.
+- A fictional lesson script for testers (docs/demo/lesson-water-cycle.md); docs/TESTING.md names the Lesson
+  style and the current number of unit tests (106).
 
 ## 2026-11-29
 

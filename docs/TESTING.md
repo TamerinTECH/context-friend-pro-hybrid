@@ -4,8 +4,9 @@
 > where a step says otherwise (docs/TEST_REPORT.md).
 
 For judges and anyone trying ContextFriend Pro Hybrid. No account, login or personal data is
-needed. Use only the fictional demo meeting in [demo/parent-teacher-conference.md](demo/parent-teacher-conference.md)
-or your own test speech, never a real meeting.
+needed. Use only the fictional scripts ([demo/lesson-water-cycle.md](demo/lesson-water-cycle.md) for a lesson,
+[demo/parent-teacher-conference.md](demo/parent-teacher-conference.md) for a meeting) or your own test speech,
+never a real lesson or meeting.
 
 ## What you need
 
@@ -42,10 +43,11 @@ The app has three tabs at the bottom: **Meetings**, **Receive** and **Settings**
    phone) and the speech and speaker models, each with its state. **Get ready for offline notes**
    downloads what is missing. Under **Settings → Cloud assistance**, add `Mila Sonnenberg` and
    `Jonas Testmann` to **Names to protect**, as a teacher would add a class list.
-2. **Meetings → New recording.** Under "What are you recording?" choose **Parent–teacher**, tick that
-   everyone knows the conversation is recorded, and tap **Start recording**. (Advanced mode in Settings
-   also offers more summary styles and the language spoken.)
-   Let two people read the demo script, or play it from a second device. The level bars show the
+2. **Meetings → New recording.** Under "What are you recording?" choose **Lesson** (a summary for the
+   pupils, as in the demo video) or **Parent–teacher**, tick that everyone knows the conversation is
+   recorded, and tap **Start recording**. Simple mode takes the app language (English by default) as the
+   language spoken; Advanced mode in Settings also offers more summary styles and the language spoken.
+   Read the matching demo script aloud, or play it from a second device. The level bars show the
    real microphone signal. Tap **Finish recording**.
 3. Notes start by themselves, on the phone: **Creating your notes** shows the real steps (speech
    to text, speakers, notes). The label under the title says where the notes were made, for
@@ -83,7 +85,7 @@ python tools/fetch_ci_deps.py
 cd android && ./gradlew :app:testDebugUnitTest
 ```
 
-90 JVM unit tests on synthetic data: redaction (names, genitive and hyphenated forms, honorifics,
+106 JVM unit tests on synthetic data: redaction (names, genitive and hyphenated forms, honorifics,
 e-mail, phone, dates, addresses, IBAN, IDs, school names), re-identification, routing policy
 (automatic routing never picks the cloud; source mismatches are policy violations), the full notes
 pipeline with a fake model, and proofs that the cloud model is never called without consent or

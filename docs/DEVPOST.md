@@ -1,143 +1,315 @@
-# Devpost submission draft
+# Devpost submission: the texts as entered
 
-> Draft for Ron to review and paste. Agents never submit. Everything claimed here must match the
-> running app and the video; the story below is pasted into "About the project" as it is.
+> A copy of what is in the Devpost form for #BuildHybridAI 2026, kept here so the claims can be checked
+> against the repository. Status 30 Nov 2026: saved as a draft; the video link is still missing. Ron
+> submits. Everything claimed here must match the running app and the video.
 
-**Project name:** ContextFriend Pro Hybrid
+**Project name:** ContextFriend Pro: Classroom Memory in Your Pocket
 
-**Tagline (≤ 200 chars):** Meeting notes for teachers where the conversation never has to leave
-the phone: our own on-device speech engines plus Gemini Nano via Firebase AI Logic, and the cloud
-only with names replaced.
+**Elevator pitch:** Keep learning after the bell. Turn lessons and meetings into source-linked summaries,
+with Gemini Nano on your phone and optional, teacher-approved cloud AI through Firebase AI Logic.
 
 **Platform:** Android
 
 **Video:** VIDEO_URL_HERE (YouTube, public, 2:30, English subtitles)
 
-**Image gallery** (3:2, 1500 × 1000, in [screenshots/devpost/](screenshots/devpost/), upload in this order):
-`1-hero.png`, `2-simple-mode.png`, `3-notes-with-sources.png`, `4-review-what-you-send.png`, `5-offline.png`,
-`6-privacy-log.png`, `7-architecture.png`. Thumbnail: [brand/png/devpost-thumbnail-1200x800.png](brand/png/devpost-thumbnail-1200x800.png).
+**"Try it out" links:**
 
-**Built with (Devpost tags, 23 of 25):** Kotlin, Jetpack Compose, Android, Firebase, Firebase AI Logic, Gemini Nano, Gemini, Vertex AI, AICore, Firebase App Check, Play Integrity API, Firebase Authentication, Cloud Firestore, Firebase Remote Config, whisper.cpp, sherpa-onnx, llama.cpp, Gemma, C++, CMake, libsodium, GitHub Actions, GitHub Pages
+- https://github.com/TamerinTECH/context-friend-pro-hybrid
+- https://tamerintech.github.io/context-friend-pro-hybrid/
+- https://github.com/TamerinTECH/context-friend-pro-hybrid/releases/latest
+
+**Thumbnail** (3:2): [screenshots/devpost/thumbnail.png](screenshots/devpost/thumbnail.png)
+
+**Image gallery** (3:2, 1500 × 1000, in [screenshots/devpost/](screenshots/devpost/), in this order):
+`01-hero.png`, `02-after-the-bell.png`, `03-during-class.png`, `04-lesson-summary.png`, `05-teacher-review.png`,
+`06-share-with-class.png`, `07-cloud-review.png`, `08-offline.png`, `09-privacy-log.png`, `10-architecture.png`.
+Every phone screen is a real screenshot of the release build on the Pixel 11 Pro. The three illustrations in
+`02-after-the-bell.png` and the thumbnail ([screenshots/devpost/art/](screenshots/devpost/art/)) were generated
+with an image model and say so on the image.
+
+| # | Caption on Devpost |
+|---|---|
+| 1 | Classroom memory in your pocket: a lesson summary with sources, written on the phone by Gemini Nano. |
+| 2 | The idea: the phone records in class, Gemini Nano writes a summary the teacher checks, and pupils catch up at home. |
+| 3 | During class: one question, a consent check, record. Simple mode shows only the recommended choices. |
+| 4 | When the lesson ends: Gemini Nano writes the summary with ONLY_ON_DEVICE; every point links to the transcript. |
+| 5 | Before sharing: the teacher opens the sources, edits the summary and marks it as reviewed. |
+| 6 | After class: the reviewed summary goes out by messenger or e-mail, or as an end-to-end encrypted link. |
+| 7 | Cloud only when asked: names are replaced on the phone and the exact outgoing text is shown first. |
+| 8 | Airplane mode on, Wi-Fi off: Gemini Nano writes the notes again on the phone. |
+| 9 | The privacy log shows where every AI step ran, never what was said. |
+| 10 | Architecture: Firebase AI Logic hybrid inference as a privacy boundary. |
+
+**Built with (Devpost tags, 23 of 25):** kotlin, jetpack-compose, android, firebase, firebase-ai-logic,
+gemini-nano, gemini, vertex-ai, aicore, firebase-app-check, play-integrity-api, firebase-authentication,
+cloud-firestore, firebase-remote-config, whisper.cpp, sherpa-onnx, llama.cpp, gemma, c++, cmake, libsodium,
+github-actions, github
 
 ---
 
-## Submission form fields
+## Additional info (for judges and organisers)
+
+**Submitter type:** Individual · **Country of residence:** Germany · **Organization name:** TamerinTECH GmbH
 
 **What date did you start this project? (MM-DD-YY):** 10-27-26
 
-**Is your project new, or did it exist before Nov 11, 2026:** existed before
+**Is your project new, or did it exist before Nov 11, 2026:** Existing. This project did exist before Nov 11, 2026
 
 **If it existed before, explain what already existed and what you built or changed during the submission period:**
 
-ContextFriend Pro started as an offline meeting recorder prototype written between 27 Oct and 6 Nov 2026: encrypted on-device recording, transcription with whisper.cpp, speaker separation with sherpa-onnx, notes from Gemma 4 through llama.cpp, review and approval, and phone-to-phone sharing. It had no Firebase, no Gemini Nano, no cloud and no Firebase AI Logic, and it was never public. It is imported unchanged as the first commit of the repository and disclosed in docs/PRE_EXISTING.md.
+<!-- begin:existing -->
+The broader ContextFriend school product began in August 2026. This submission is a separate native phone implementation. No code from the earlier school product is included in this repository.
 
-Built during the submission period (every later commit, listed by date in CHANGELOG.md): Firebase AI Logic hybrid inference (Gemini Nano 4 on the phone with ONLY_ON_DEVICE, Gemini on Vertex AI in the EU with ONLY_IN_CLOUD), the routing policy, the on-device pseudonymiser, "Review what you send" with consent and putting the names back, the "where it ran" badge from inferenceSource and the privacy log, App Check with Play Integrity, Authentication, Remote Config, end-to-end encrypted Firestore links, background processing with progress, school meeting and lesson summary styles, the redesigned interface in English, German and Hebrew with a Simple and an Advanced mode, the first-launch introduction and local AI guide, CI and 106 unit tests.
+An unpublished native prototype was developed between October 27 and November 6, 2026. It provided encrypted local recording and storage, whisper.cpp transcription, sherpa-onnx speaker processing, Gemma notes through llama.cpp, transcript source references, review and approval, and direct phone-to-phone sharing. It had no Firebase integration, Gemini Nano or cloud inference.
 
-**Which platform(s):** Android
+That prototype is preserved as the disclosed repository baseline. Its scope and import exclusions are documented in docs/PRE_EXISTING.md.
+
+During the hackathon submission period, we added:
+
+- Firebase AI Logic integration for Gemini Nano on-device and Gemini in the cloud.
+- Explicit local-only routing and a separately approved cloud path.
+- Local replacement of configured names and recognized identifiers, “Review what you send,” per-request approval and local restoration of mapped names.
+- Execution labels based on inferenceSource and a privacy activity log.
+- Firebase App Check, anonymous Authentication and Remote Config.
+- Client-encrypted Firestore sharing with access expiry.
+- Background processing improvements, resumable jobs and progress reporting.
+- A redesigned localized interface, first-launch onboarding, local AI setup guidance and school-focused summary templates.
+- New automated privacy, routing and notes-pipeline tests, with continuous integration.
+
+CHANGELOG.md and the commit history document the work completed during the submission period.
+<!-- end:existing -->
+
+**Which platform(s) did you use to build your project:** Android
 
 **Explain how your project meets the main technology requirement:**
 
-ContextFriend Pro is an Android app whose generative AI runs on Firebase AI Logic, on the phone and in the cloud.
+<!-- begin:requirement -->
+ContextFriend Pro implements Android hybrid inference through Firebase AI Logic, using both on-device Gemini Nano and cloud Gemini in its notes workflow.
 
-- On the phone: meeting and lesson notes are written by Gemini Nano 4 through Firebase AI Logic (firebase-ai with firebase-ai-ondevice), InferenceMode.ONLY_ON_DEVICE and OnDeviceModelOption.PREVIEW, verified on a Pixel 11 Pro. The app checks inferenceSource on every answer and rejects an on-device request that was answered in the cloud.
-- In the cloud, only when the teacher asks: Gemini on the Vertex AI backend in the EU through Firebase AI Logic with InferenceMode.ONLY_IN_CLOUD, after names are replaced on the phone and the exact outgoing text is shown for consent.
-- Firebase products: App Check (Play Integrity in release builds, debug provider in debug builds), anonymous Authentication, Remote Config (cloud model, Nano options, chunk size, local-only kill switch) and Firestore (ciphertext-only shared links that expire after 7 days).
+On-device path:
+The Android app uses firebase-ai and firebase-ai-ondevice to generate notes with InferenceMode.ONLY_ON_DEVICE. The Gemini Nano 4 path uses OnDeviceModelOption.PREVIEW on supported devices and is documented in our Pixel 11 Pro test report. Hybrid.kt constructs the model and calls generateContent at runtime.
 
-Code: android/app/src/main/java/tech/tamerin/contextfriendpro/Hybrid.kt (the Firebase AI Logic calls), Policy.kt (routing), CloudDraft.kt and CloudShare.kt.
+Cloud path:
+A separate Firebase AI Logic model uses InferenceMode.ONLY_IN_CLOUD through the Vertex AI backend, configured for the EU location. Before this call, the application replaces configured names and recognized identifiers locally, displays the prepared outgoing request and requires the user’s approval for that request. Mapped names are restored locally in the result.
 
-Gemini Nano on Android takes no audio, so speech to text and speaker separation run on local audio engines (whisper.cpp, sherpa-onnx) and hand the transcript to Gemini Nano. For phones without Gemini Nano, and for languages Nano is not validated for, an optional downloadable local engine (Gemma 4) keeps the notes on the phone.
+Execution visibility:
+The application checks response.inferenceSource against the requested mode and uses the reported source in the result label and privacy activity log. Automatic routing does not send meeting content to the cloud.
+
+Supporting Firebase products:
+- App Check, with Play Integrity in release builds.
+- Anonymous Authentication, without a user registration flow.
+- Remote Config for model options and a cloud-disable control.
+- Cloud Firestore for client-encrypted shared notes and access metadata, with expiry enforced by security rules.
+
+Local whisper.cpp and sherpa-onnx engines prepare the transcript before generative inference. A separate optional Gemma engine provides an additional local compatibility path; it is clearly identified in the interface.
+
+Implementation: android/app/src/main/java/tech/tamerin/contextfriendpro/Hybrid.kt, Policy.kt, CloudDraft.kt, Redaction.kt and CloudShare.kt.
+
+Repository: https://github.com/TamerinTECH/context-friend-pro-hybrid
+<!-- end:requirement -->
 
 **URL to a working demo, hosted application or test build:** https://tamerintech.github.io/context-friend-pro-hybrid/
 
 **Testing instructions:**
 
-No account or credentials needed; the app is free.
+<!-- begin:testing -->
+No registration or credentials are required. The test build is free. Please use fictional test speech, not a real school conversation.
 
-1. On an Android 12+ phone, open https://tamerintech.github.io/context-friend-pro-hybrid/ and tap "Download for Android" (or get ContextFriendPro.apk from https://github.com/TamerinTECH/context-friend-pro-hybrid/releases/latest). Allow your browser to install apps; Play Protect may warn about an app from outside Google Play.
-2. Go through the three welcome steps and tap "Get this phone ready" on Wi-Fi (120 MB for speech to text and speaker separation).
-3. Gemini Nano: on a phone with Gemini Nano (AICore), Meetings says "Ready offline: notes are written on this phone by Gemini Nano." If not, open Settings → On-device AI → Local AI guide (update AICore, open it once, then Refresh). Phones without Gemini Nano can download the ContextFriend engine (3.35 GB) there instead.
-4. "New recording" → tick "Everyone knows this conversation will be recorded" → "Start recording" → speak or play an English conversation for 2–3 minutes → "Finish recording". The notes start by themselves with a percentage; keep the app open for the Gemini Nano step. The label says "Created on this phone · Gemini Nano"; every point links to its sources in the transcript.
-5. Optional cloud: Settings → Cloud assistance → Names to protect: add the names that were spoken. Open the meeting → "Improve with Gemini (optional)" → "Review what you send" (names appear as [PERSON_1]) → "Send once to Gemini". Cloud requests need a real phone: App Check uses Play Integrity, so emulators are refused. Everything on the phone works without it.
-6. More (Lesson summary style, sharing, airplane mode, privacy activity): docs/TESTING.md in the repository.
+Recommended setup:
+Use a Gemini Nano 4-supported Android phone. Our documented device test used a Pixel 11 Pro. Android 12+ is the application’s installation requirement; Gemini Nano availability depends on the device and AICore configuration.
+
+1. Install the app.
+Open https://tamerintech.github.io/context-friend-pro-hybrid/ and select “Download for Android.” The signed APK is also available at https://github.com/TamerinTECH/context-friend-pro-hybrid/releases/latest.
+
+2. Download the local audio models.
+Complete the welcome screens and select “Get this phone ready” on Wi-Fi. Speech recognition and speaker separation require approximately 120 MB of model downloads.
+
+3. Prepare Gemini Nano 4.
+Update Android AICore. Enable Android Developer options, then open Settings → System → Developer options → AICore Settings → Enable AICore Developer Preview. Accept the preview terms and allow the model download to finish. Return to ContextFriend Pro → Settings → On-device AI and refresh its status.
+
+If the notes step reports “Gemini Nano is not ready on this phone yet”, open AICore Settings once, wait about a minute, select Refresh under Settings → On-device AI, then select Retry processing on the meeting. The in-app Local AI guide lists the same steps.
+
+Official setup guide:
+https://developers.google.com/ml-kit/genai/aicore-dev-preview
+
+4. Create local notes.
+Select New recording. Under “What are you recording?”, choose Lesson (as in the demo video) or Parent–teacher. Tick “Everyone knows this conversation will be recorded” and select Start recording. Speak or play two to three minutes of English: a short explanation of a topic for Lesson, or a conversation for Parent–teacher. Select Finish recording. The notes start automatically; keep the app in the foreground for Gemini Nano generation.
+
+The app opens in Simple mode and treats the app language (English by default) as the spoken language. Advanced mode in Settings adds further summary styles and a spoken-language option.
+
+Fictional scripts to read aloud:
+Lesson: https://github.com/TamerinTECH/context-friend-pro-hybrid/blob/main/docs/demo/lesson-water-cycle.md
+Parent–teacher meeting:
+https://github.com/TamerinTECH/context-friend-pro-hybrid/blob/main/docs/demo/parent-teacher-conference.md
+
+5. Inspect the result.
+Check the “Created on this phone · Gemini Nano” label. Open a generated point’s source reference and compare it with the transcript. Review or edit the notes.
+
+6. Test the optional cloud path.
+Restore internet access if necessary. Under Settings → Cloud assistance → Names to protect, add the names used in your fictional recording.
+
+Open the meeting and select “Improve with Gemini (optional).” Inspect “Review what you send,” check the replacements and protect additional words if needed. Select “Send once to Gemini.”
+
+Check the returned notes, restored names and cloud-assisted label. The previous notes remain available. Release-build cloud requests require a device accepted by Play Integrity; emulator or modified-device access is not guaranteed.
+
+7. Verify offline behavior.
+After model setup, enable airplane mode, open the meeting and select ⋮ → Create notes again. Keep the app open for the Nano stage. Review the execution label and Privacy activity.
+
+Compatibility option:
+Phones without supported Gemini Nano can use the optional local ContextFriend engine when sufficient memory is available. This requires an additional download of approximately 3.35 GB. Its output is labeled separately from Gemini Nano.
+
+Further instructions and current test status:
+https://github.com/TamerinTECH/context-friend-pro-hybrid/blob/main/docs/TESTING.md
+<!-- end:testing -->
 
 **URL to your open-source license:** https://github.com/TamerinTECH/context-friend-pro-hybrid/blob/main/LICENSE
 
 ---
 
-<!-- About the project: paste everything below this line -->
+## About the project (the story on the public page)
 
+<!-- begin:story -->
 ## Inspiration
 
-A teacher in Germany has a dozen conversations a week that matter: parent–teacher conferences, support-plan meetings, a worried pupil after class. Writing them up takes evenings. AI could do it in seconds, but these conversations are about children, and pasting them into a cloud chatbot is exactly what school data-protection rules and the GDPR forbid. So teachers either don't use AI, or they break the rules quietly. And the lessons themselves are gone once the bell rings: a pupil who was ill, or one who needs to go over it again, has only a classmate's notes.
+The lesson ends. The board is erased. Everyone goes home.
 
-TamerinTECH builds [ContextFriend](https://www.context-friend.com), an AI product for schools that runs locally. For #BuildHybridAI we asked: what if the phone in a teacher's pocket did the whole job, and the cloud were a door the teacher opens on purpose, not a fallback that happens silently?
+Later, a student opens their homework and cannot remember how the teacher explained the difficult part. Another student was absent. Someone else understood the example in class but needs to go through it again.
+
+The worksheet is still there. Much of the spoken explanation is harder to recover.
+
+That is why we started ContextFriend: to preserve useful knowledge from what actually happened in a classroom, including the teacher’s explanations, examples and the ideas discussed.
+
+For #BuildHybridAI, we brought this idea to a native phone application. We extended an unpublished local prototype into ContextFriend Pro, using Firebase AI Logic to combine on-device Gemini Nano with optional cloud Gemini.
+
+Our goal is simple: **help a lesson remain useful after the bell, with teachers in control of what is kept, checked and shared.**
+
+The same approach also helps with school meetings, parent-teacher conversations and other discussions where an accurate record matters.
 
 ## What it does
 
-ContextFriend Pro records a meeting and turns it into notes the teacher can check, on the phone:
+### During class: capture the spoken lesson
 
-- **Speech to text and speaker separation** run on our own native engines (whisper.cpp, sherpa-onnx).
-- **Gemini Nano writes the notes on the phone** through Firebase AI Logic with `InferenceMode.ONLY_ON_DEVICE`. Every point links to the transcript lines it came from. On phones without Gemini Nano, and for German and Hebrew, our Gemma 4 engine writes them, still on the phone.
-- **The cloud only when the teacher asks.** Names, e-mail addresses, phone numbers, dates and school names are replaced on the phone with placeholders like `[PERSON_1]`. The teacher sees the exact text that would leave the phone, can tap anything that still looks like a name, and consents. Gemini in the cloud (Vertex AI in the EU) improves the notes, and the phone puts the real names back.
-- **Lessons, too.** The teacher records a lesson (after telling the class) and later sends the pupils a summary: the topics, key ideas as explained, examples and homework. The lesson format writes for the pupils and never names a pupil. After the teacher has reviewed it, the summary goes out through any messenger or e-mail, or as an encrypted link.
-- **It shows where every result ran**, from Firebase AI Logic's `inferenceSource`, and keeps a privacy log with metadata only, never content.
-- Notes are made in the background with an honest percentage, and can be shared phone to phone or through an end-to-end encrypted link.
-- **Simple by default.** Simple mode shows only the essentials: one question, "What are you recording?", a consent check and a large record button. Advanced mode brings back every option.
+The teacher selects the Lesson format and starts a recording. The app stores it in an encrypted local vault and processes speech on the phone.
+
+Local speech recognition produces the transcript, and speaker processing separates speaking turns. On supported devices, Gemini Nano generates the summary through Firebase AI Logic.
+
+The mobile workflow does not require a dedicated classroom box or school AI server.
+
+### When the lesson ends: turn the conversation into a useful learning record
+
+The Lesson template asks the AI to organize:
+
+- The topics covered.
+- Key ideas and definitions as the teacher explained them.
+- Examples worked through during the lesson.
+- Homework and other tasks.
+- Deadlines, when they were actually stated.
+
+The summary is written for pupils, including those who missed the lesson. It is a draft for teacher review, with references back to the transcript.
+
+### Before sharing: let the teacher check it
+
+The teacher can open a generated point’s source reference, inspect the relevant transcript, edit the summary and mark it as reviewed.
+
+This matters because a fluent summary can still lose a qualification or misunderstand an explanation. Source references make checking easier.
+
+The lesson template asks the model to omit pupil names. The teacher reviews the result before sharing it with the class.
+
+### After class: make the summary available to students
+
+The teacher can share the reviewed summary through the phone’s sharing tools, such as an existing messenger or email application.
+
+An encrypted sharing option is also implemented. The summary is encrypted on the phone before upload, and the recipient opens the share code in the receiving app.
+
+Students can use the shared summary to catch up on a missed lesson, revisit an example or check the homework instructions. The teacher can also keep the lesson record for later reference.
+
+### Beyond lessons: keep track of important school conversations
+
+The app also supports meeting formats, including parent-teacher conversations and staff discussions.
+
+Here the output focuses on what was discussed, what was agreed and which follow-up actions were stated. The same local processing, source references and review workflow apply.
+
+### Optional cloud assistance: a visible choice
+
+A teacher can ask cloud Gemini for a second pass on the notes.
+
+Before the request, the app replaces configured names and recognized identifiers locally. “Review what you send” shows the prepared outgoing text and lets the teacher protect additional words.
+
+The cloud request runs only after approval for that individual request. Mapped names are restored on the phone when the result returns, and the previous notes remain available.
+
+The application does not automatically send a lesson to the cloud because a local model is unavailable.
 
 ## How we built it
 
-**Hybrid inference as a privacy boundary.** Most hybrid apps use the device to save cost or latency and fall back to the cloud. We turned that around: the device is the default, and the cloud is a deliberate, inspected, consented step.
+ContextFriend Pro is built with Kotlin and Jetpack Compose, with English, German and Hebrew interfaces.
 
-- **One inference mode per task.** Meeting notes use `ONLY_ON_DEVICE` (Gemini Nano 4 via `OnDeviceModelOption.PREVIEW`); the opt-in cloud request uses `ONLY_IN_CLOUD`. We never use `PREFER_ON_DEVICE` for meeting content: it would send a meeting to the cloud without asking whenever the model is not downloaded.
-- **Trust, but verify.** `inferenceSource` is checked on every answer. An on-device request answered `IN_CLOUD` is discarded and logged as a policy violation (unit-tested).
-- **Our engines do what Nano can't.** Gemini Nano on Android takes no audio, so speech and speakers run on optimised native code. On a Pixel 11 Pro, speech to text runs about 3–4× faster than real time:
+**Firebase AI Logic provides both Gemini inference paths:**
 
-$$\text{RTF} = \frac{t_\text{processing}}{t_\text{audio}} \approx 0.25\text{–}0.33$$
+- `ONLY_ON_DEVICE` for local Gemini Nano generation.
+- `ONLY_IN_CLOUD` for the separately approved cloud request.
 
-- **Map-reduce within Nano's limits.** A Gemini Nano request holds about 4,000 tokens, a few minutes of conversation. A transcript of $T$ tokens is split into $k = \lceil T / C \rceil$ chunks, with a budget $C$ that leaves room for the prompt and the answer. Each chunk becomes partial notes that keep their source line ids, and the partial notes are merged the same way until one set remains. A 12-minute meeting took five on-device requests. Nothing is cut off silently.
-- **A deterministic pseudonymiser** (no model, fully unit-tested) prepares the cloud prompt. The placeholder mapping lives in memory for one request only.
-- **Firebase around it:** App Check with Play Integrity, anonymous Authentication, Remote Config (cloud model, Nano options, chunk size, and a kill switch for local-only mode; consent cannot be switched off remotely), and Firestore holding only ciphertext for shared links (XChaCha20-Poly1305, deleted after 7 days). Everything runs in the EU.
-- **Honest progress.** The percentage comes from the real work, weighted by each stage's typical share:
+The application checks the response’s `inferenceSource` and shows where the result was generated. A privacy activity log records processing metadata without including the lesson transcript in that log.
 
-$$p = 0.65\,p_\text{speech} + 0.25\,p_\text{speakers} + 0.10\,p_\text{notes}$$
+Local whisper.cpp and sherpa-onnx engines handle speech recognition and speaker processing before generative inference. An optional downloadable Gemma engine provides another local path on devices with sufficient memory, including a preferred alternative for German and Hebrew when available.
 
-  Speech and speakers run in a foreground service and continue with the screen off. A meeting cut off by a killed app continues from its saved progress.
-- Kotlin and Jetpack Compose, an English, German and Hebrew (right-to-left) interface, and 106 unit tests on synthetic data that run in CI on every push.
+Long transcripts are divided into manageable batches. Partial notes retain their source identifiers and are merged in further rounds, so the teacher can still trace generated points back to the original conversation.
+
+Supporting Firebase services include App Check, anonymous Authentication, Remote Config and Firestore for encrypted shared-note content and access metadata.
 
 ## Challenges we ran into
 
-- **"Available" is not "ready".** On our Pixel, Gemini Nano refused requests with error code 8 while `checkStatus()` reported AVAILABLE. It started answering only after AICore had been opened once. We added a chain of request variants (preview model with JSON output, plain text, defaults, then the stable model), one warm-up, a clear message ("Gemini Nano is not ready on this phone yet") and an in-app guide to turn it on. In automatic mode the app switches to our Gemma engine when it is installed.
-- **Nano answers only while the app is on screen.** Long meetings are processed in the background, so the notes step waits for the screen and continues by itself when the teacher opens the app. Speech and speakers keep going in the meantime.
-- **Quiet speech looked like silence.** Our level meter measured raw peaks, so a person speaking a metre away showed "no sound". We switched to 100 ms RMS in decibels with an adaptive noise floor $F$:
+**Preserving the useful detail.** A lesson summary needs to retain the explanation and worked example that help a pupil understand. We added a dedicated lesson template instead of relying on a general meeting format.
 
-$$L = 20\log_{10}\sqrt{\frac{1}{N}\sum_{i=1}^{N} x_i^2}, \qquad \text{sound} \iff L > -42 \;\lor\; L > \max(F + 10,\,-60)$$
+**Handling model readiness.** AICore could report a model as available while requests still failed. We added clearer status messages, setup guidance and local fallback handling.
 
-  $F$ follows the level down at once and rises by only 0.05 dB per block, so a steady hum becomes background while a voice stands out.
-- **Language.** Gemini Nano's on-device validation covers English, but our first users speak German, so routing picks our own engine there instead of pretending.
-- **Regulation.** The free Gemini Developer API tier cannot be used for apps offered in the EEA, so the cloud path runs on Vertex AI in the EU multi-region.
-- **Judges install from outside Google Play.** App Check has to accept our APK on real phones and still refuse emulators and modified devices: Play Integrity with the Play Console linked, the release certificate registered, and app versions from outside Play allowed.
-- **Back-to-back meetings.** A teacher can start the next recording while notes are being made. The running job pauses, keeps its finished parts, and continues afterwards.
+**Working around foreground restrictions.** Speech and speaker processing can continue while the screen is off. Gemini Nano generation waits when the app is in the background and resumes when the teacher returns.
+
+**Keeping references through longer conversations.** Splitting and merging notes requires preserving the connection to the original transcript.
+
+**Making privacy controls understandable.** Automatic replacement can miss an identifying detail. Showing the outgoing text and asking for approval are therefore part of the main workflow.
+
+## Accomplishments we are proud of
+
+We built a native lesson and meeting workflow that combines local audio processing, Firebase AI Logic, transcript references, teacher review and sharing.
+
+Our documented Pixel 11 Pro test produced structured notes with source references using Gemini Nano 4. Automated tests cover routing, the cloud approval gate, identifier replacement and restoration, source handling and other application behavior.
+
+The implementation and test records are public, with completed device checks distinguished from remaining validation work.
 
 ## What we learned
 
-- **The inference mode is a privacy decision**, not a performance setting. `ONLY_ON_DEVICE` versus `PREFER_ON_DEVICE` decides whether a child's name can leave the phone.
-- **`inferenceSource` makes privacy provable.** We don't claim where the AI ran; the app shows what Firebase AI Logic reports for each answer.
-- **On-device AI has states, and the interface must explain them:** not downloaded, downloading, available but not ready, busy. A guide and a fallback beat a generic error.
-- **A small context window made the notes better.** Map-reduce with source ids means every point can be checked against the transcript, which is exactly what a teacher needs before notes go into a pupil's file or a summary goes to the class.
-- **Gemini Nano 4 handles structured output.** On the Pixel it returned valid JSON notes with sources for a 12-minute meeting, on the phone.
-- **Measure on the real phone.** Emulator timings misled us, and our debug builds compiled the native engines without optimisation; the optimised build on the Pixel was several times faster.
+The value of classroom AI depends on preserving context: the explanation, example or connection that made the topic understandable.
 
-## What's next
+A useful summary must be easy for the teacher to inspect and useful for the student to read afterwards.
 
-German on-device notes with Gemini Nano once validated, the iOS edition with Apple Foundation Models through Firebase AI Logic, and pilots with our partner schools.
+We also learned that hybrid inference needs a clear interaction design. People should understand what their phone can do locally, when setup is needed, and what they are approving when they request cloud assistance.
+
+## What’s next
+
+We want to evaluate lesson summaries with teachers and students, especially for German and Hebrew and in realistic classroom audio conditions.
+
+The next questions are practical: does the summary preserve the useful explanation, can an absent pupil follow it, and how much correction does the teacher need to make?
+
+Our wider ContextFriend direction includes persistent classroom knowledge and questions grounded in earlier lessons. This mobile edition currently focuses on capturing, summarizing, reviewing and sharing individual lessons and conversations.
+
+We also plan to bring the hybrid workflow to iOS through Firebase AI Logic and Apple Foundation Models.
 
 ## Built during the hackathon
 
-The offline recorder prototype (whisper.cpp transcription, sherpa-onnx speakers, Gemma notes, encrypted vault, phone-to-phone sharing) was written between 27 Oct and 6 Nov 2026 and is disclosed as the first commit of the repository. Everything else was built during the submission period: Firebase AI Logic hybrid inference (Gemini Nano on the phone, Gemini in the cloud), the routing policy, the pseudonymiser and "Review what you send", re-identification, the privacy log, App Check, Authentication, Remote Config, the encrypted Firestore links, background processing, the new interface and all tests. Details: `docs/PRE_EXISTING.md` and `CHANGELOG.md` in the repository.
+The original ContextFriend school project provided the product vision and domain knowledge.
+
+An unpublished native prototype provided local recording, speech processing, Gemma notes, encrypted storage, review and direct device sharing.
+
+During the submission period, we added Firebase AI Logic integration, explicit local/cloud routing, reviewed cloud requests, local identifier replacement and restoration, execution labels, privacy activity, supporting Firebase services, encrypted Firestore sharing, background processing improvements, redesigned screens and onboarding, school-focused summary formats, and new automated privacy and policy tests.
+
+The baseline and subsequent work are documented in [PRE_EXISTING.md](https://github.com/TamerinTECH/context-friend-pro-hybrid/blob/main/docs/PRE_EXISTING.md) and [CHANGELOG.md](https://github.com/TamerinTECH/context-friend-pro-hybrid/blob/main/CHANGELOG.md).
 
 ## Try it
 
-- Landing page with install steps: https://tamerintech.github.io/context-friend-pro-hybrid/
-- APK (signed, Android 12+): https://github.com/TamerinTECH/context-friend-pro-hybrid/releases/latest
+- [Install guide](https://tamerintech.github.io/context-friend-pro-hybrid/)
+- [Android APK](https://github.com/TamerinTECH/context-friend-pro-hybrid/releases/latest)
+- [Source code and test records](https://github.com/TamerinTECH/context-friend-pro-hybrid)
 
-Free, no account needed.
+Free to test. No registration required. Please use fictional demonstration content.
+<!-- end:story -->

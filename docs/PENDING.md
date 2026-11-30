@@ -1,6 +1,6 @@
 # Pending
 
-Status: **Monday 30 November 2026, 09:40 Berlin time.** The day-by-day plan and the device test script are in **[NEXT_STEPS.md](NEXT_STEPS.md)**. Deadline: **Monday 30 November, 23:00 Berlin**
+Status: **Monday 30 November 2026, 10:20 Berlin time.** The day-by-day plan and the device test script are in **[NEXT_STEPS.md](NEXT_STEPS.md)**. Deadline: **Monday 30 November, 23:00 Berlin**
 (internal target 18:00). Judging 10–16 December; the app and the Firebase project stay available until
 16 December. What is finished is in [DONE.md](DONE.md).
 
@@ -17,8 +17,8 @@ Status: **Monday 30 November 2026, 09:40 Berlin time.** The day-by-day plan and 
    and I swap it in.
 7. **Review the redesign screenshots** (`D:\work\TamerinTECH\screenshots\contextfriend-pro-redesign-2026-11-25\`).
 8. **Video and Devpost:** watch the demo video (cut on 30 Nov, [VIDEO_SCRIPT.md](VIDEO_SCRIPT.md)), upload it to
-   YouTube as public with the English subtitle file, then paste [DEVPOST.md](DEVPOST.md) into Devpost with the
-   gallery images, submit, and save the confirmation.
+   YouTube as public with the English subtitle file, add the link to the Devpost draft (texts, links, thumbnail
+   and gallery are in, see [DEVPOST.md](DEVPOST.md)), tick the terms checkbox, submit, and save the confirmation.
 9. **Google Play:** a test track, then production ([PLAY_STORE.md](PLAY_STORE.md)). After the first upload, add
    the Play app signing SHA-256 to the Firebase Android app.
 10. **Delete the App Check debug tokens** in the Firebase console.
