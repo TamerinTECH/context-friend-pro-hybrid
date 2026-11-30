@@ -11,7 +11,8 @@ Hackathon work for #BuildHybridAI 2026. The first commit is disclosed pre-existi
   the screen recorder, framed by illustrated classroom scenes. The phone records a talk by UC Berkeley under
   CC BY in the Lesson style. The illustrations, the opening animation, the music and the narration voice were
   made with AI tools; script, sources and how it was made are in docs/VIDEO_SCRIPT.md. It replaces a first
-  cut of the same day that told the story from the teacher's meetings.
+  cut of the same day that told the story from the teacher's meetings. On YouTube:
+  https://youtu.be/Otd7ukxhbb8; the landing page has a "Watch the demo" button.
 - **Phone run on a fresh install** of the release build (docs/TEST_REPORT.md): 121 s from Finish to Gemini Nano
   notes for 2:14 of speech (with the screen recorder running), offline notes in 16 s, cloud notes in 18 s
   through Play Integrity.

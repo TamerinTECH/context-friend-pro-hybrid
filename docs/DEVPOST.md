@@ -11,8 +11,8 @@ with Gemini Nano on your phone and optional, teacher-approved cloud AI through F
 
 **Platform:** Android
 
-**Video:** VIDEO_URL_HERE (YouTube, public, 2:05, English narration with captions in the picture; script in
-[VIDEO_SCRIPT.md](VIDEO_SCRIPT.md))
+**Video:** https://www.youtube.com/watch?v=Otd7ukxhbb8 (YouTube, public, 2:05, English narration with captions
+in the picture; script in [VIDEO_SCRIPT.md](VIDEO_SCRIPT.md))
 
 **"Try it out" links:**
 

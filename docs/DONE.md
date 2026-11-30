@@ -94,6 +94,8 @@ Based on the design review in [design/](design/README.md):
 - Demo video "Classroom Memory in Your Pocket", 2:05: the app filmed on the Pixel with a talk by UC Berkeley
   under CC BY as the recorded lesson, framed by illustrated classroom scenes ([VIDEO_SCRIPT.md](VIDEO_SCRIPT.md));
   captions in the picture and a subtitle file; YouTube title and description. It replaces the first cut (2:30).
+  Public on YouTube since 30 Nov: https://youtu.be/Otd7ukxhbb8; linked on the landing page, in the README and
+  in the Devpost draft.
 - Devpost gallery images ([screenshots/devpost/](screenshots/devpost/)), Google Play screenshots
   ([screenshots/play/](screenshots/play/)), Pixel screenshots on the landing page and in the README.
 - Devpost draft filled in as "ContextFriend Pro: Classroom Memory in Your Pocket" ([DEVPOST.md](DEVPOST.md) is a

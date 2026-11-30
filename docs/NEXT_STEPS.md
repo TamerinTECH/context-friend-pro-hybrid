@@ -1,11 +1,12 @@
 # Next steps to the submission
 
-Status: **Monday 30 November 2026, 10:20 Berlin time.** Deadline: **today, 23:00 Berlin** (14:00 PT).
+Status: **Monday 30 November 2026, 11:30 Berlin time.** Deadline: **today, 23:00 Berlin** (14:00 PT).
 Our target: submitted by **18:00**. Only the first three minutes of the video are judged, and commits pushed
 after 23:00 are not judged.
 
 Live now:
 
+- Demo video: **https://youtu.be/Otd7ukxhbb8** (public, on the TamerinTECH GmbH channel)
 - Landing page: **https://tamerintech.github.io/context-friend-pro-hybrid/**
 - APK: **https://github.com/TamerinTECH/context-friend-pro-hybrid/releases/latest** (release 1.0.0, build 12,
   signed with the upload key; App Check accepts it on real phones through Play Integrity)
@@ -22,8 +23,9 @@ Live now:
 - History scanned for keys, tokens and machine paths: clean.
 - **Devpost draft filled in** under the name "ContextFriend Pro: Classroom Memory in Your Pocket": story,
   tags, the three "Try it out" links, platform Android, the answers for the judges with the testing
-  instructions, the thumbnail and ten gallery images with captions. [DEVPOST.md](DEVPOST.md) is a copy of
-  what is in the form. Missing there: the video link, the terms checkbox and Submit.
+  instructions, the thumbnail, ten gallery images with captions and the video link. [DEVPOST.md](DEVPOST.md)
+  is a copy of what is in the form. Four of five steps are complete; missing: the terms checkbox and Submit.
+- The video is on YouTube, and its link is on the landing page, in the README and in the Devpost draft.
 - README, landing page and gallery follow the same line: classroom memory, lessons first, meetings too.
   A fictional lesson to read aloud is in [demo/lesson-water-cycle.md](demo/lesson-water-cycle.md).
 
@@ -31,10 +33,7 @@ Live now:
 
 | Who | What |
 |---|---|
-| **Ron** | Watch the video. Changes go back to the agent; the cut is rebuilt in about two minutes |
-| **Ron** | Upload the video to **YouTube** as **Public**, not made for kids, with the `.srt` as English subtitles; send the link |
-| Agent | Put the link on the landing page (`VIDEO_URL` in `site/index.html`), in the README and in [DEVPOST.md](DEVPOST.md); push |
-| **Ron** | **Devpost** (by 18:00): the draft is complete except for the video. Add the YouTube link under Project details, read the preview once, tick the terms checkbox, **Submit**, and save a screenshot of the confirmation in `docs/` |
+| **Ron** | **Devpost** (by 18:00): the draft is complete. Read the preview once, tick the terms checkbox, **Submit**, and save a screenshot of the confirmation in `docs/` |
 | **Ron** | **Google Play**, any time: the steps and texts are in [PLAY_STORE.md](PLAY_STORE.md). A first review takes days, so the APK stays the judges' download |
 | **Ron** | Confirm that the €10 budget alert exists on the billing account |
 | **Ron** | Delete the App Check **debug tokens** (Firebase console → App Check → Apps → Manage debug tokens). The release build does not use them |

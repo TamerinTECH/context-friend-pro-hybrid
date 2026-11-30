@@ -13,7 +13,7 @@ has to leave the phone. The notes come from **Gemini Nano through Firebase AI Lo
 the teacher asks for it: names are replaced on the phone first, the teacher sees the exact text that
 would be sent, and the answer is put back together on the phone.
 
-> **#BuildHybridAI 2026 entry.** Try it: **[landing page](https://tamerintech.github.io/context-friend-pro-hybrid/)** · **[APK](https://github.com/TamerinTECH/context-friend-pro-hybrid/releases/latest)**
+> **#BuildHybridAI 2026 entry.** Watch: **[demo video, 2 minutes](https://youtu.be/Otd7ukxhbb8)**. Try it: **[landing page](https://tamerintech.github.io/context-friend-pro-hybrid/)** · **[APK](https://github.com/TamerinTECH/context-friend-pro-hybrid/releases/latest)**
 > (Android 12+, free, no account). The native recorder in the first commit is disclosed pre-existing
 > work ([docs/PRE_EXISTING.md](docs/PRE_EXISTING.md)); everything after it was built during the
 > submission period ([CHANGELOG.md](CHANGELOG.md)). Phone checks on a Pixel 11 Pro are reported in
