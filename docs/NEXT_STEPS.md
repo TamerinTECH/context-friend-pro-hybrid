@@ -49,3 +49,20 @@ and the Firebase project with billing.
 | Cloud: "could not verify this copy of the app" | Play Integrity refused that phone (an emulator or a modified phone always is). Everything on the phone works without it |
 | "No sound yet" while people speak | Move the phone closer; check that no other app uses the microphone |
 | The app was closed while notes were made | Open it again: the notes continue from where they stopped |
+
+## After the submission: Google Play with version 1.0.1 (build 13)
+
+Google Play asks for the privacy policy inside the app, which build 12 did not have. **Build 13** has it, and
+adds optional anonymous usage statistics (a ticked box on the last getting-started step, a switch under
+Settings → Privacy). It was checked on the emulator, not yet on the Pixel.
+
+| Who | What |
+|---|---|
+| **Ron** | Play Console: replace build 12 with `ContextFriendPro-1.0.1-build13.aab` (handover folder, `play\`), update the Data safety form, paste the new listing texts and the seven screenshots: [PLAY_STORE.md](PLAY_STORE.md) |
+| **Ron** | After the first upload: the Play app signing SHA-256 into the Firebase Android app |
+| **Ron** | Read the privacy policy page once: it now has section 3.5 about the usage statistics |
+| Agent | Build 13 on the Pixel when it is on USB: one full recording with notes |
+| Agent | When the app is live on Google Play: the link on the landing page and in the README |
+
+The submitted state of the repository is the tag `buildhybridai-2026-submission`; the GitHub release stays
+1.0.0 (build 12) until the judging ends on 16 December.

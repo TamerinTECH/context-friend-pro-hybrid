@@ -524,3 +524,27 @@ What the run also showed:
 - The cloud answer kept the transcription mistakes (it only sees the transcript).
 
 Not run: receiving on a second phone, German and Hebrew screens, a 30-minute recording.
+
+### Emulator — 30 November 2026, version 1.0.1 (build 13), signed release build
+
+Android 15 emulator (x86_64, no microphone, no Gemini Nano, no speech models), fresh install of the signed
+release APK, live Firebase project. Checked: the privacy policy link and the usage statistics. The app's log
+says only "usage statistics sent" or "usage statistics deleted", never a value.
+
+| Check | Result |
+|---|---|
+| Getting-started, last step | PASS: the box "Help us improve ContextFriend: share anonymous usage statistics…" is ticked, the link "Privacy policy" is below it, both visible without scrolling on a 1080 × 2400 screen |
+| Nothing before the choice | PASS: no upload while the getting-started screens are open |
+| Box ticked, then **Later** | PASS: "usage statistics sent" within two seconds; Firestore accepted the first write (no permission error) |
+| Box unticked, then **Later** | PASS: nothing sent and no request to the server; Settings shows the switch off |
+| German | PASS for Settings: "Datenschutzerklärung", "Anonyme Nutzungsstatistik teilen" and the note fit and read correctly |
+| Settings → Privacy | PASS: "Privacy policy" row and the switch "Share anonymous usage statistics" with its note, in Simple mode |
+| **Privacy policy** row | PASS: opens the policy page in the browser |
+| Second start of the app | PASS: "usage statistics sent" (an update of the same document) |
+| Switch off | PASS: "usage statistics deleted" (the document is removed on the server) |
+| Switch on again | PASS: "usage statistics sent" at once (a new document) |
+| A recording of 11 s | PASS for this build's change: the recording ends and is counted without a crash. Notes fail as expected on this emulator, which has no speech models |
+
+Not checked: the numbers as stored (the collection cannot be read by an app; look in the Firebase console),
+the counters for transcribed minutes and notes (no speech models on the emulator), the getting-started step in
+German, the new texts in Hebrew, and this build on the Pixel.

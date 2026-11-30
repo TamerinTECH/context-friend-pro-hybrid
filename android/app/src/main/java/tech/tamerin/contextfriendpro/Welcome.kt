@@ -63,13 +63,14 @@ import kotlin.math.sin
                     1 -> PrivacyArt()
                     else -> ReadyArt(ready)
                 }
-                Spacer(Modifier.height(32.dp))
+                // The last step also carries the usage statistics choice and the policy link: less air, so they stay in view.
+                Spacer(Modifier.height(if (page == 2) 16.dp else 32.dp))
                 Text(ui.t("welcome_${page + 1}_title"), style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center,
                     color = Brand.Navy, modifier = Modifier.semantics { heading() })
                 Spacer(Modifier.height(12.dp))
                 Text(ui.t("welcome_${page + 1}_text"), style = MaterialTheme.typography.bodyLarge, textAlign = TextAlign.Center, color = Brand.Muted)
                 if (page == 2) {
-                    Spacer(Modifier.height(24.dp))
+                    Spacer(Modifier.height(16.dp))
                     Panel {
                         WelcomeCheck(speech, ui.t("speech_to_text"))
                         WelcomeCheck(speech, ui.t("speaker_separation"))
@@ -79,7 +80,9 @@ import kotlin.math.sin
                         Icon(Icons.Default.Info, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text(ui.t("welcome_local_ai_guide"))
                     }
                     CheckRow(ui.t("welcome_usage_stats"), usageStats) { usageStats = it }
-                    TextButton(onClick = { openPrivacyPolicy(app) }, modifier = Modifier.heightIn(min = 48.dp)) { Text(ui.t("privacy_policy")) }
+                    TextButton(onClick = { openPrivacyPolicy(app) }, modifier = Modifier.heightIn(min = 48.dp)) {
+                        Icon(Glyphs.Shield, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text(ui.t("privacy_policy"))
+                    }
                 }
             }
         }
@@ -138,11 +141,11 @@ import kotlin.math.sin
 /** The chip, with a check when the phone is ready. */
 @Composable private fun ReadyArt(ready: Boolean) {
     val badge by animateFloatAsState(if (ready) 1f else 0f, spring(dampingRatio = Spring.DampingRatioMediumBouncy), label = "badge")
-    Box(Modifier.size(176.dp).background(Brand.PrimaryContainer, CircleShape), contentAlignment = Alignment.Center) {
-        Icon(Glyphs.Chip, null, tint = Brand.Primary, modifier = Modifier.size(84.dp))
-        Box(Modifier.align(Alignment.BottomEnd).padding(14.dp).size(44.dp).scale(badge).background(Brand.Success, CircleShape),
+    Box(Modifier.size(112.dp).background(Brand.PrimaryContainer, CircleShape), contentAlignment = Alignment.Center) {
+        Icon(Glyphs.Chip, null, tint = Brand.Primary, modifier = Modifier.size(54.dp))
+        Box(Modifier.align(Alignment.BottomEnd).padding(6.dp).size(32.dp).scale(badge).background(Brand.Success, CircleShape),
             contentAlignment = Alignment.Center) {
-            Icon(Icons.Default.Check, null, tint = androidx.compose.ui.graphics.Color.White, modifier = Modifier.size(26.dp))
+            Icon(Icons.Default.Check, null, tint = androidx.compose.ui.graphics.Color.White, modifier = Modifier.size(20.dp))
         }
     }
 }

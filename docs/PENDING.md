@@ -7,6 +7,10 @@ Judging 10–16 December; the app and the Firebase project stay available until
 
 ## Ron (only you can do these)
 
+0. **Google Play: send build 13**, not build 12 ([PLAY_STORE.md](PLAY_STORE.md) says how to replace it), and
+   update the **Data safety** form for the usage statistics. After the first upload, add the Play app signing
+   SHA-256 to the Firebase Android app.
+
 1. ~~Connect the Pixel 11 Pro~~ done 25 Nov; Gemini Nano answers since AICore's own chat was opened (26 Nov).
 2. ~~App Check debug tokens~~ registered for the emulator and the Pixel (delete them after testing).
 3. **`gcloud auth login`** again: Google asks for reauthentication, so the agent cannot read back the
@@ -61,6 +65,16 @@ From the design review ([design/README.md](design/README.md)), deliberately left
 - The full error-state matrix: low storage during recording, audio route changes, process death.
 - Checks at 200 % font size and 320 dp width, a TalkBack pass, reduced motion.
 - The share preview repeats the title in the first line of the text.
+
+## Version 1.0.1 (build 13), still open
+
+- Run build 13 on the Pixel: a full recording with notes, so that the counters for minutes and notes are used
+  on a real phone; the new texts in German and Hebrew.
+- Look at one `installs` document in the Firebase console and compare it with the list in the privacy policy.
+- A small report over the `installs` collection (installations, active in the last 7 and 30 days, recordings,
+  minutes), once `gcloud auth login` works again or a service account exists.
+- The pre-ticked box is Ron's decision of 30 Nov. Under EU rules a pre-ticked box does not count as consent;
+  the privacy policy therefore names legitimate interest. An unticked box is one line in `Welcome.kt`.
 
 ## Known limits
 

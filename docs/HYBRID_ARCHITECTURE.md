@@ -79,3 +79,13 @@ street addresses and postcodes, IBANs, links, long ID numbers and school names.
 It can miss an unusual name that nobody listed. That is why the "Review what you send" screen shows the full
 outgoing text, offers capitalised words that might be names as one-tap redactions (English), and
 requires an explicit consent each time. It is a safeguard, not a legal guarantee of anonymity.
+
+## Usage statistics (from version 1.0.1, after the hackathon entry)
+
+Separate from everything above, and never meeting content: if the user leaves it switched on, the app counts
+how it is used (opens, recordings, seconds recorded and transcribed, which engine wrote the notes, failures,
+links, shares, the kind of recording and the language) and uploads the numbers with the app version, the
+Android version and the phone model. `Telemetry.kt` accepts counter names only from a fixed list, so a title
+or a name cannot be sent by mistake; this is unit-tested. One Firestore document per installation
+(`installs/{anonymous uid}`, EU), written in a transaction, readable by no app, deleted when the user switches
+the statistics off and by Firestore after two years without use. The remote local-only switch stops it too.

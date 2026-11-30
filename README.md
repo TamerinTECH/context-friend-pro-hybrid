@@ -19,6 +19,12 @@ would be sent, and the answer is put back together on the phone.
 > submission period ([CHANGELOG.md](CHANGELOG.md)). Phone checks on a Pixel 11 Pro are reported in
 > [docs/TEST_REPORT.md](docs/TEST_REPORT.md); the entry was submitted on 30 November 2026, and what is live is in
 > [docs/NEXT_STEPS.md](docs/NEXT_STEPS.md).
+>
+> **The submitted state** is the tag
+> [`buildhybridai-2026-submission`](https://github.com/TamerinTECH/context-friend-pro-hybrid/tree/buildhybridai-2026-submission)
+> (branch `hackathon/buildhybridai-2026`), with release 1.0.0. `main` continues after it: version 1.0.1 for Google
+> Play adds the privacy policy link inside the app and optional anonymous usage statistics
+> ([CHANGELOG.md](CHANGELOG.md)).
 
 <img src="docs/screenshots/devpost/02-after-the-bell.png" width="760" alt="In class the phone records the lesson; after the bell Gemini Nano writes a summary with sources and the teacher checks it; at home pupils catch up">
 

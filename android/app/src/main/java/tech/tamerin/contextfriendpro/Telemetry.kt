@@ -131,7 +131,9 @@ object Telemetry {
     fun setEnabled(app: ProApp, on: Boolean) {
         val before = choice(app)
         prefs(app).edit().putBoolean("enabled", on).apply()
-        if (on) { if (before != true) opened(app) }
+        if (on) { if (before != true) { opened(app); flushSoon(app, force = true) } }
+        // Declined at the first start: there is nothing on the server, so nothing is contacted.
+        else if (before == null) prefs(app).edit().putBoolean("deleteLater", false).apply()
         else app.scope.launch(Dispatchers.IO) {
             lock.withLock {
                 store(app, emptyMap())

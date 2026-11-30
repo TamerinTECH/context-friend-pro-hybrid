@@ -19,6 +19,9 @@ pre-existing work; everything after it is hackathon work and goes into CHANGELOG
   user sees the exact outgoing text and consents, and the result is re-identified on the
   device. The placeholder mapping lives in memory for one request only.
 - **The audit log holds metadata only:** never transcript, summary or names.
+- **Usage statistics hold numbers only** (from version 1.0.1): a new counter goes into the fixed list in
+  `Telemetry.kt` and into the privacy policy page, and never carries a title, a name or any text a user
+  typed or said. Nothing is counted before the user has seen the choice on the getting-started screen.
 - **No personal data anywhere in the repo, tests, screenshots or video.** Use clearly
   fictional names and `example.org` addresses. The conversation the app records in a demo
   is real human speech, never text-to-speech: a fictional script read by real people, or a

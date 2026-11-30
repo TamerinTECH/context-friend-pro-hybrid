@@ -3,6 +3,27 @@
 Hackathon work for #BuildHybridAI 2026. The first commit is disclosed pre-existing code
 (docs/PRE_EXISTING.md); everything listed here was built during the submission period.
 
+## 2026-11-30, after the submission: version 1.0.1 (build 13) for Google Play
+
+Not part of the hackathon entry. The submitted state is the tag `buildhybridai-2026-submission`.
+
+- **Privacy policy inside the app**, as Google Play asks: Settings → Privacy → Privacy policy, and a link on the
+  last getting-started step.
+- **Anonymous usage statistics**, so that we can see how the app is used. A box on the last getting-started
+  step ("Help us improve ContextFriend", ticked) and a switch under Settings → Privacy. Sent: how often the app
+  is opened, the number of recordings, recorded and transcribed seconds, who wrote the notes, failures, links
+  and shares, the kind of recording and the language spoken, plus the phone model, the Android and app version,
+  the app language, Simple or Advanced mode and the Gemini Nano state. Never audio, text, titles or names:
+  the app can only send numbers from a fixed list (`Telemetry.kt`, 5 unit tests). One Firestore document per
+  installation in the EU under the anonymous sign-in id; apps cannot read the collection; switching the
+  statistics off deletes the document, and Firestore deletes it after two years without use. Nothing is
+  counted or sent before the user has left the getting-started screen, and the remote local-only switch stops
+  the statistics too.
+- Privacy policy page: a section about the statistics; the landing page no longer says "no tracking".
+- Google Play: [docs/PLAY_STORE.md](docs/PLAY_STORE.md) for build 13 (how to replace build 12, new listing texts
+  in the classroom line, Data safety with the statistics), seven store screenshots with new captions.
+- Checked on the emulator with the signed build (docs/TEST_REPORT.md). 111 unit tests (493 strings per language).
+
 ## 2026-11-30
 
 - **Submitted to #BuildHybridAI 2026 on Devpost** as "ContextFriend Pro: Classroom Memory in Your Pocket".

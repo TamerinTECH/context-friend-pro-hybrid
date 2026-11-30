@@ -110,6 +110,18 @@ Based on the design review in [design/](design/README.md):
 - Google Play guide with the listing texts and the form answers ([PLAY_STORE.md](PLAY_STORE.md)).
 - History scan for keys, tokens and machine paths: clean.
 
+## After the submission: version 1.0.1 for Google Play (30 Nov)
+
+- The submitted state is kept as the tag `buildhybridai-2026-submission` and the branch
+  `hackathon/buildhybridai-2026`.
+- Privacy policy link inside the app (Settings → Privacy, and the last getting-started step).
+- Optional anonymous usage statistics: a ticked box at first launch, a switch in Settings, numbers from a fixed
+  list, one Firestore document per installation, deleted on switch-off and after two years without use.
+  Firestore rules and the deletion policy are deployed.
+- Signed bundle 1.0.1 (13), checked on the emulator ([TEST_REPORT.md](TEST_REPORT.md)).
+- [PLAY_STORE.md](PLAY_STORE.md) for build 13; seven store screenshots in the classroom line; privacy policy
+  page updated.
+
 ## On the Pixel 11 Pro: background notes and recording (26 Nov)
 
 - Notes are made in a background service that starts when a recording ends (normally or interrupted),

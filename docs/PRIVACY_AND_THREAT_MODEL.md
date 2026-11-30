@@ -2,7 +2,10 @@
 
 ## Boundary
 
-No server, account, telemetry, analytics SDK, remote crash reporting, cloud inference,
+This section describes the offline recorder the project started from. Since then the app has optional
+cloud functions ([HYBRID_ARCHITECTURE.md](HYBRID_ARCHITECTURE.md)) and, from version 1.0.1, optional anonymous
+usage statistics that carry numbers only (the last section of that page). For the recorder itself:
+no server, account, analytics SDK, remote crash reporting, cloud inference,
 or cloud fallback is configured. The network entry points are explicit model downloads
 and temporary direct transfers. INTERNET permission on Android also permits LAN
 sockets; its presence alone does not mean recordings are uploaded. Source inspection
