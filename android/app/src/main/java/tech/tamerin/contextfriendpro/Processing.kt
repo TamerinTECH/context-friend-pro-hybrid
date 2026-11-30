@@ -91,6 +91,7 @@ class Processing(private val app: ProApp) {
                         start+=30000;progress(SPEECH_SHARE*minOf(1f,start.toFloat()/s.durationMs.coerceAtLeast(1)));app.changed()
                     }
                     s=app.vault.update(id) {it.copy(stages=it.stages+("asr" to it.stages.getValue("asr").copy(state="done")))}
+                    Telemetry.count(app,"transcribedSec",s.durationMs/1000)
                 }
                 stage="speakers"
                 if(s.stages[stage]?.state!="done") {
@@ -185,12 +186,14 @@ class Processing(private val app: ProApp) {
                 stages=it.stages+("summary" to Stage("done",modelHash=if(model.engine==NotesEngine.GEMMA_LOCAL)app.models.entry(pref.summaryModel).sha256 else null)))}
             Audit.add(app.vault,AuditEntry(action="notes",engine=model.engine.id,model=model.modelName,source=Audit.sourceOf(model.engine),
                 calls=model.calls,reason=use.reason+(use.warning?.let {",$it"} ?: ""),meeting=Audit.meetingRef(id)))
+            Telemetry.count(app,if(model.engine==NotesEngine.GEMINI_NANO)"notesNano" else "notesGemma");Telemetry.flushSoon(app,force=true)
         } catch(e: Exception) {
             val why=stop.get() ?: e.message
             if(e is NanoNotReady) reason="nano_not_ready"
             // Stage and exception type only: never meeting content.
             android.util.Log.w("Processing","stage $stage stopped: ${e.javaClass.simpleName}: ${e.message?.take(160)}")
             // A pause keeps the finished windows and the stage as it was: "queued" meetings continue by themselves.
+            if(why !in PAUSES && why!="cancelled") Telemetry.count(app,"notesFailed")
             if(why in PAUSES) app.vault.update(id) {it.copy(state="queued")}
             else app.vault.update(id) {it.copy(state=if(why=="cancelled")"cancelled"else "failed",stages=it.stages+(stage to (it.stages[stage]?:Stage()).copy(state="failed",error=if(why=="cancelled")"cancelled"else reason ?: "stage_failed_retry_or_check_models")))}
         } finally {app.processing.value=null;app.progress.value=null;app.changed()}
@@ -218,6 +221,7 @@ class Processing(private val app: ProApp) {
                         notes=NotesProvenance(model.engine.id,label,cloudCalls=model.calls,redactedEntities=draft.redactedTotal))}
                     Audit.add(app.vault,AuditEntry(action="cloud_notes",engine=model.engine.id,model=label,source="IN_CLOUD",calls=model.calls,
                         redacted=counts,charsSent=draft.prompt.length,consent=true,meeting=ref))
+                    Telemetry.count(app,"notesCloud");Telemetry.flushSoon(app,force=true)
                     app.changed();null
                 }
             }
@@ -225,6 +229,7 @@ class Processing(private val app: ProApp) {
             Audit.add(app.vault,AuditEntry(action="policy_violation",engine=model.engine.id,reason=e.message,meeting=ref));"policy_violation"
         } catch(e: Exception) {
             Audit.add(app.vault,AuditEntry(action="cloud_failed",engine=model.engine.id,model=label,reason=e.message?.take(80) ?: e.javaClass.simpleName,consent=consent,meeting=ref))
+            Telemetry.count(app,"cloudFailed")
             // AI Logic enforces App Check: an unverified app copy gets its own message instead of a generic failure.
             if(e.message?.contains("App Check",ignoreCase=true)==true)"cloud_unverified" else "cloud_failed"
         }

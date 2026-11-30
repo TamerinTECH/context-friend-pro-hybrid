@@ -487,7 +487,12 @@
     "guide_open_dev": "Open developer options",
     "guide_gemma_title": "No Gemini Nano? Use the ContextFriend engine",
     "guide_gemma_text": "The ContextFriend engine (Gemma 4) runs on phones with at least 6 GB of memory. It is one download of {size}; use Wi-Fi.",
-    "guide_offline": "Once ready, recording, speech to text and notes work in airplane mode. The cloud is only used when you ask for it, one meeting at a time."
+    "guide_offline": "Once ready, recording, speech to text and notes work in airplane mode. The cloud is only used when you ask for it, one meeting at a time.",
+    "privacy_policy": "Privacy policy",
+    "privacy_policy_note": "What the app does with data. Opens in your browser.",
+    "usage_stats": "Share anonymous usage statistics",
+    "usage_stats_note": "Helps us improve the app: how often it is used, how many recordings and minutes, which functions, plus the phone model and the app version. Never audio, text, titles or names. If you turn it off, this phone's statistics are deleted.",
+    "welcome_usage_stats": "Help us improve ContextFriend: share anonymous usage statistics. Counts and minutes only, never what was said. You can turn this off here, or later in Settings."
   },
   "de": {
     "app_name": "ContextFriend Pro",
@@ -977,7 +982,12 @@
     "guide_open_dev": "Entwickleroptionen öffnen",
     "guide_gemma_title": "Kein Gemini Nano? Die ContextFriend-Engine nutzen",
     "guide_gemma_text": "Die ContextFriend-Engine (Gemma 4) läuft auf Handys mit mindestens 6 GB Arbeitsspeicher. Sie ist ein Download von {size}; nutzen Sie WLAN.",
-    "guide_offline": "Danach funktionieren Aufnahme, Sprache zu Text und Notizen im Flugmodus. Die Cloud wird nur genutzt, wenn Sie darum bitten, jeweils für ein Gespräch."
+    "guide_offline": "Danach funktionieren Aufnahme, Sprache zu Text und Notizen im Flugmodus. Die Cloud wird nur genutzt, wenn Sie darum bitten, jeweils für ein Gespräch.",
+    "privacy_policy": "Datenschutzerklärung",
+    "privacy_policy_note": "Was die App mit Daten macht. Öffnet sich im Browser.",
+    "usage_stats": "Anonyme Nutzungsstatistik teilen",
+    "usage_stats_note": "Hilft uns, die App zu verbessern: wie oft sie genutzt wird, wie viele Aufnahmen und Minuten, welche Funktionen, dazu das Handymodell und die App-Version. Nie Ton, Text, Titel oder Namen. Wenn Sie es ausschalten, wird die Statistik dieses Handys gelöscht.",
+    "welcome_usage_stats": "Helfen Sie uns, ContextFriend zu verbessern: anonyme Nutzungsstatistik teilen. Nur Anzahl und Minuten, nie, was gesagt wurde. Sie können das hier oder später in den Einstellungen ausschalten."
   },
   "he": {
     "app_name": "ContextFriend Pro",
@@ -1467,6 +1477,11 @@
     "guide_open_dev": "פתיחת אפשרויות למפתחים",
     "guide_gemma_title": "אין Gemini Nano? משתמשים במנוע של ContextFriend",
     "guide_gemma_text": "המנוע של ContextFriend (‏Gemma 4) רץ בטלפונים עם 6 GB זיכרון לפחות. זו הורדה אחת של {size}; כדאי ב-Wi-Fi.",
-    "guide_offline": "אחרי ההכנה, ההקלטה, הדיבור לטקסט והסיכום עובדים גם במצב טיסה. הענן משמש רק כשמבקשים אותו, בכל פעם לפגישה אחת."
+    "guide_offline": "אחרי ההכנה, ההקלטה, הדיבור לטקסט והסיכום עובדים גם במצב טיסה. הענן משמש רק כשמבקשים אותו, בכל פעם לפגישה אחת.",
+    "privacy_policy": "מדיניות פרטיות",
+    "privacy_policy_note": "מה היישומון עושה עם נתונים. נפתח בדפדפן.",
+    "usage_stats": "שיתוף נתוני שימוש אנונימיים",
+    "usage_stats_note": "עוזר לנו לשפר את היישומון: באיזו תדירות משתמשים בו, כמה הקלטות ודקות, אילו פונקציות, וגם דגם הטלפון וגרסת היישומון. לעולם לא קול, טקסט, כותרות או שמות. אם מכבים, הנתונים של הטלפון הזה נמחקים.",
+    "welcome_usage_stats": "עזרו לנו לשפר את ContextFriend: שיתוף נתוני שימוש אנונימיים. רק ספירות ודקות, לעולם לא מה שנאמר. אפשר לכבות כאן, או מאוחר יותר בהגדרות."
   }
 }

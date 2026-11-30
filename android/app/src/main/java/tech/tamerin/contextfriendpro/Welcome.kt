@@ -34,9 +34,11 @@ import kotlin.math.sin
  * First launch: what the app does, that it stays on the phone, and one tap to get the phone ready. Three short steps,
  * skippable, shown once (Preferences.onboarded). The last step checks the real state of the models and Gemini Nano.
  */
-@Composable fun WelcomeScreen(ui: Ui, pref: Preferences, onDone: (getReady: Boolean) -> Unit, onGuide: () -> Unit) {
+@Composable fun WelcomeScreen(ui: Ui, pref: Preferences, onDone: (getReady: Boolean, usageStats: Boolean) -> Unit, onGuide: () -> Unit) {
     val app = ui.app
     var step by rememberSaveable { mutableIntStateOf(0) }
+    /** Usage statistics: ticked by default, the user can untick it here; nothing is counted or sent before this screen is left. */
+    var usageStats by rememberSaveable { mutableStateOf(true) }
     val nano by app.nano.collectAsState()
     val generation by app.generation.collectAsState()
     val speech = remember(generation) { speechReady(app, pref) }
@@ -76,14 +78,16 @@ import kotlin.math.sin
                     TextButton(onClick = onGuide, modifier = Modifier.heightIn(min = 48.dp)) {
                         Icon(Icons.Default.Info, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text(ui.t("welcome_local_ai_guide"))
                     }
+                    CheckRow(ui.t("welcome_usage_stats"), usageStats) { usageStats = it }
+                    TextButton(onClick = { openPrivacyPolicy(app) }, modifier = Modifier.heightIn(min = 48.dp)) { Text(ui.t("privacy_policy")) }
                 }
             }
         }
         StepDots(step)
         if (step < 2) PrimaryButton(ui.t("welcome_next"), { step++ })
         else {
-            PrimaryButton(ui.t(if (ready) "welcome_start" else "welcome_get_ready"), { onDone(!ready) }, icon = if (ready) null else Glyphs.Download)
-            if (!ready) TextButton(onClick = { onDone(false) }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text(ui.t("welcome_later")) }
+            PrimaryButton(ui.t(if (ready) "welcome_start" else "welcome_get_ready"), { onDone(!ready, usageStats) }, icon = if (ready) null else Glyphs.Download)
+            if (!ready) TextButton(onClick = { onDone(false, usageStats) }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text(ui.t("welcome_later")) }
         }
         Spacer(Modifier.height(16.dp))
     }

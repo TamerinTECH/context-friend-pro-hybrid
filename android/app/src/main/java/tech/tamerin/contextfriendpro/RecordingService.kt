@@ -174,7 +174,11 @@ class RecordingService: Service() {
         app.recording.value=RecordingStatus(error=failure);app.changed()
         // Notes start at once, in the background service, whether the recording ended normally or was interrupted.
         // If Android refuses the start from the background, the meeting waits until the app is opened (resumePending).
-        if(finished!=null && finished.durationMs>0) app.startProcessing(finished.id)
+        if(finished!=null && finished.durationMs>0) {
+            // Usage statistics (only if the user agreed): one recording, its length, its style and language. Never its content or title.
+            Telemetry.count(app,mapOf("meetings" to 1L,"recordedSec" to finished.durationMs/1000,Telemetry.kindCounter(finished.template) to 1L,Telemetry.speechCounter(finished.language) to 1L))
+            app.startProcessing(finished.id)
+        }
         stopForeground(STOP_FOREGROUND_REMOVE);stopSelf()
     }
     override fun onDestroy() {stopCapture();super.onDestroy()}

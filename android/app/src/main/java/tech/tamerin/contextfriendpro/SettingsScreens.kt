@@ -38,6 +38,11 @@ private fun savePrefs(ui: Ui, p: Preferences, onPref: (Preferences) -> Unit) {
 
 // ---- Settings root ------------------------------------------------------------------------------------------------
 
+/** Opens the privacy policy in the browser. */
+fun openPrivacyPolicy(context: android.content.Context) {
+    runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, android.net.Uri.parse(PRIVACY_POLICY_URL)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
+}
+
 @Composable fun SettingsScreen(ui: Ui, pref: Preferences, onPage: (String) -> Unit, onPref: (Preferences) -> Unit) {
     val t = ui.t
     val app = ui.app
@@ -64,6 +69,12 @@ private fun savePrefs(ui: Ui, p: Preferences, onPref: (Preferences) -> Unit) {
             NavRow(Glyphs.History, t("page_activity"), t("audit_note")) { onPage("activity") }
             HorizontalDivider(color = Brand.Divider)
             NavRow(Glyphs.Cloud, t("page_cloud"), t(cloudState(config))) { onPage("cloud") }
+            HorizontalDivider(color = Brand.Divider)
+            NavRow(Glyphs.Shield, t("privacy_policy"), t("privacy_policy_note")) { openPrivacyPolicy(app) }
+            HorizontalDivider(color = Brand.Divider)
+            var usageStats by remember { mutableStateOf(Telemetry.enabled(app)) }
+            Toggle(t("usage_stats"), usageStats) { usageStats = it; Telemetry.setEnabled(app, it) }
+            Text(t("usage_stats_note"), style = MaterialTheme.typography.bodyMedium, color = Brand.Muted)
             if (!simple) {
             HorizontalDivider(color = Brand.Divider)
             Toggle(t("lock"), pref.appLock) { value ->

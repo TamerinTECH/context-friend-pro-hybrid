@@ -1,7 +1,10 @@
 rules_version = '2';
 
-// Firestore holds only end-to-end-encrypted cloud links (CloudShare.kt): ciphertext, nonce,
-// owner uid and timestamps. No plaintext, no names, no keys. Everything else is denied.
+// Firestore holds two things, and everything else is denied:
+// - end-to-end-encrypted cloud links (CloudShare.kt): ciphertext, nonce, owner uid and timestamps.
+//   No plaintext, no names, no keys.
+// - optional usage statistics (Telemetry.kt): one document of counters per installation, written only
+//   when the user agreed. Numbers and a few technical values; never meeting content.
 service cloud.firestore {
   match /databases/{database}/documents {
 
@@ -25,6 +28,32 @@ service cloud.firestore {
       // The owner can revoke early. Links are never edited.
       allow delete: if request.auth != null && resource.data.owner == request.auth.uid;
       allow update: if false;
+    }
+
+    // Usage statistics: an installation writes only its own document (the id is its anonymous uid),
+    // only the expected fields, and nobody reads the collection through an app. The owner can delete it
+    // (the app does when the user turns the statistics off).
+    match /installs/{uid} {
+      function shape(d) {
+        return d.keys().hasOnly(['v', 'firstSeen', 'lastSeen', 'expiresAt', 'app', 'appName', 'os', 'device', 'lang', 'mode', 'nano', 'total', 'months'])
+          && d.v == 1
+          && d.lastSeen == request.time
+          && d.expiresAt is timestamp && d.expiresAt <= request.time + duration.value(732, 'd')
+          && d.app is int && d.os is int
+          && d.appName is string && d.appName.size() <= 20
+          && d.device is string && d.device.size() <= 80
+          && d.lang is string && d.lang.size() <= 8
+          && d.mode in ['simple', 'advanced']
+          && d.nano is string && d.nano.size() <= 20
+          && (!('total' in d) || (d.total is map && d.total.size() <= 40))
+          && (!('months' in d) || (d.months is map && d.months.size() <= 240));
+      }
+      allow create: if request.auth != null && request.auth.uid == uid
+        && shape(request.resource.data) && request.resource.data.firstSeen == request.time;
+      allow update: if request.auth != null && request.auth.uid == uid
+        && shape(request.resource.data) && request.resource.data.firstSeen == resource.data.firstSeen;
+      allow delete: if request.auth != null && request.auth.uid == uid;
+      allow read: if false;
     }
 
     match /{document=**} {

@@ -96,9 +96,10 @@ private val ROOTS = listOf(Screen.Meetings, Screen.Receive, Screen.Settings)
             Box(Modifier.padding(padding).fillMaxSize()) {
                 val current = { id: String -> sessions.firstOrNull { it.id == id } }
                 when (val s = screen) {
-                    Screen.Welcome -> WelcomeScreen(ui, pref, onGuide = { go(Screen.Page("guide")) }, onDone = { getReady ->
+                    Screen.Welcome -> WelcomeScreen(ui, pref, onGuide = { go(Screen.Page("guide")) }, onDone = { getReady, usageStats ->
                         val done = pref.copy(onboarded = true)
                         pref = done
+                        Telemetry.setEnabled(app, usageStats)
                         act { app.vault.putPrivate("preferences", json.encodeToString(done)) }
                         stack = if (getReady) listOf(Screen.Meetings, Screen.Page("prepare")) else listOf(Screen.Meetings)
                     })

@@ -68,6 +68,7 @@ object CloudShare {
         )).await()
         Audit.add(app.vault, AuditEntry(action = "cloud_share", source = "ENCRYPTED_STORE", charsSent = cipher.size,
             consent = true, reason = "end_to_end_encrypted,ttl_${TTL_DAYS}d", meeting = Audit.meetingRef(s.id)))
+        Telemetry.count(app, "linksCreated")
         return ShareLink(id, key)
     }
 
@@ -93,6 +94,7 @@ object CloudShare {
         app.vault.create(revisioned).fill(0)
         Audit.add(app.vault, AuditEntry(action = "cloud_share_opened", source = "ENCRYPTED_STORE", reason = "end_to_end_encrypted",
             meeting = Audit.meetingRef(revisioned.id)))
+        Telemetry.count(app, "linksOpened")
         return revisioned.id
     }
 

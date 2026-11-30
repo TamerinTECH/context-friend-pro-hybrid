@@ -35,7 +35,11 @@ class ProApp: Application() {
         scope.launch(Dispatchers.IO) {runCatching {vault.recover()};changed()}
         refreshHybrid()
         registerActivityLifecycleCallbacks(object: ActivityLifecycleCallbacks {
-            override fun onActivityStarted(activity: Activity) {started++;foreground.value=true}
+            override fun onActivityStarted(activity: Activity) {
+                started++;foreground.value=true
+                // Usage statistics (only if the user agreed): the app came to the screen.
+                if(started==1) Telemetry.opened(this@ProApp)
+            }
             override fun onActivityStopped(activity: Activity) {started=(started-1).coerceAtLeast(0);foreground.value=started>0}
             override fun onActivityCreated(activity: Activity,state: Bundle?) {}
             override fun onActivityResumed(activity: Activity) {}
