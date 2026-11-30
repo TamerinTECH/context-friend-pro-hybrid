@@ -143,8 +143,9 @@ Everything else: not collected. No location, no contacts, no advertising ID, no 
 ### Foreground service declarations
 
 Play Console asks for each foreground service type in the manifest, with a short video that shows the
-function. Two cuts from the phone footage are in the local handover folder (`play\`); upload them to
-YouTube as **Unlisted** and paste the links, or use the public demo video.
+function. Two cuts from the phone footage are in the local handover folder (`play\`): `fgs-microphone.mp4`
+(start a recording, record, finish) and `fgs-processing.mp4` (the notes being made; the middle is sped up
+seven times). Upload them to YouTube as **Unlisted** and paste the links, or use the public demo video.
 
 | Type | What to choose and write |
 |---|---|

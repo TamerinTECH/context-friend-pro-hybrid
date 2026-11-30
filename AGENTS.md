@@ -20,8 +20,10 @@ pre-existing work; everything after it is hackathon work and goes into CHANGELOG
   device. The placeholder mapping lives in memory for one request only.
 - **The audit log holds metadata only:** never transcript, summary or names.
 - **No personal data anywhere in the repo, tests, screenshots or video.** Use clearly
-  fictional names and `example.org` addresses. Demo audio is a fictional script read by
-  real people, never text-to-speech.
+  fictional names and `example.org` addresses. The conversation the app records in a demo
+  is real human speech, never text-to-speech: a fictional script read by real people, or a
+  published talk under a Creative Commons licence, credited on screen (the demo video
+  records a CC BY talk by UC Berkeley; its speaker's name is public and part of the credit).
 - **No secrets in Git:** Firebase options come from untracked `android/local.properties`;
   never commit `google-services.json`, App Check debug tokens, keystores or `.env*`.
 - **Don't claim untested results:** keep implemented, built, emulator-tested and

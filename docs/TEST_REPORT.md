@@ -491,3 +491,36 @@ about a metre from the phone (test only, not used in any published material).
 
 Not run: receiving on a second phone (no second phone), German and Hebrew screens, the splash hand-over from
 the launcher icon (Ron checks), a 30-minute recording.
+
+### Pixel 11 Pro — 30 November 2026, release 1.0.0 (build 12), fresh install
+
+The app was uninstalled and installed again from the release APK (the file on the GitHub release), so this
+run starts from an empty phone. Speech: the talk ["UC Berkeley psychologist explains child and AI learning"](https://www.youtube.com/watch?v=UWcahE02L9k) by UC Berkeley, CC BY, 127 s,
+played from the PC speakerphone about 30 cm from the phone, recorded in the **Lesson** style in Simple mode.
+This run is the footage of the demo video ([VIDEO_SCRIPT.md](VIDEO_SCRIPT.md)).
+
+| Check | Result |
+|---|---|
+| First launch, three welcome steps, **Get this phone ready** | PASS: 119 MB downloaded in a few seconds on Wi-Fi; "This phone is ready"; Meetings says "Ready offline: notes are written on this phone by Gemini Nano." Gemini Nano was checked first (the 29 Nov bug did not come back) |
+| Recording 2:14, level, "Sound heard" | PASS: "The microphone is picking up sound" from the second second; Sound heard 01:49 at the end |
+| Notes in the background | PASS: **121 s from Finish to the notes** for 2:14 of audio (speech to text with whisper-tiny about 95 s, speakers about 7 s, Gemini Nano about 17 s). Label "Created on this phone · Gemini Nano", every point with sources, no source ids seen in the text (the 29 Nov bug did not come back) |
+| A source opens the transcript | PASS: the transcript opens at that line, marked |
+| **Offline** (airplane mode on, Wi-Fi off, ping fails) | **PASS:** Create notes again → new Gemini Nano notes in 16 s |
+| **Cloud notes** (name on the list of names to protect, Review what you send, one word tapped, Send once) | **PASS** through App Check with Play Integrity on the fresh install: 18 s, 1 request, 4,504 characters, 2 items replaced; "Cloud-assisted · Gemini, names replaced"; the names are back in the notes |
+| Mark as reviewed, encrypted link | PASS: QR code about one second after Create link |
+| Privacy activity | PASS: four entries (two "Notes written · On this phone", "Cloud notes (names replaced) · In the cloud" with model, requests, replaced and characters, "Encrypted cloud link created · Encrypted store") |
+| Simple and Advanced mode | PASS: Advanced adds recording storage, app lock, screen capture, models and voice recognition; Simple hides them again |
+
+What the run also showed:
+
+- **whisper-tiny hears names approximately.** It wrote the speaker's first name with a double l and
+  "Berkeley AI Research Group" as "Birthday AI Research Group". A name is replaced only in a spelling the
+  phone knows, so the heard spelling was added to the names to protect. "Review what you send" is where a
+  user sees this; the larger speech model (Advanced mode) hears names better.
+- **Speech to text ran at about 1.4 times real time in this run**, with the screen recorder running at the
+  same time. The 26 November measurement, without it, was 3 to 4 times real time; it was not measured again
+  without the recorder.
+- **One speaker was split into two** ("Speaker 1", "Speaker 2") by the speaker separation.
+- The cloud answer kept the transcription mistakes (it only sees the transcript).
+
+Not run: receiving on a second phone, German and Hebrew screens, a 30-minute recording.

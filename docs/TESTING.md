@@ -1,8 +1,7 @@
 # Testing instructions
 
-> **28 Nov 2026.** The Gemini Nano path, background notes and recording were checked on a Pixel 11 Pro
-> (docs/TEST_REPORT.md). Steps still marked *(phone check pending)* are implemented and unit-tested and
-> are checked on the release build before the submission.
+> **30 Nov 2026.** Every step below was checked with the release build 1.0.0 on a Pixel 11 Pro, except
+> where a step says otherwise (docs/TEST_REPORT.md).
 
 For judges and anyone trying ContextFriend Pro Hybrid. No account, login or personal data is
 needed. Use only the fictional demo meeting in [demo/parent-teacher-conference.md](demo/parent-teacher-conference.md)
@@ -43,8 +42,9 @@ The app has three tabs at the bottom: **Meetings**, **Receive** and **Settings**
    phone) and the speech and speaker models, each with its state. **Get ready for offline notes**
    downloads what is missing. Under **Settings → Cloud assistance**, add `Mila Sonnenberg` and
    `Jonas Testmann` to **Names to protect**, as a teacher would add a class list.
-2. **Meetings → New recording.** Choose the summary style **Parent–teacher** and the language
-   spoken, tick that everyone knows the conversation is recorded, and tap **Start recording**.
+2. **Meetings → New recording.** Under "What are you recording?" choose **Parent–teacher**, tick that
+   everyone knows the conversation is recorded, and tap **Start recording**. (Advanced mode in Settings
+   also offers more summary styles and the language spoken.)
    Let two people read the demo script, or play it from a second device. The level bars show the
    real microphone signal. Tap **Finish recording**.
 3. Notes start by themselves, on the phone: **Creating your notes** shows the real steps (speech
@@ -53,14 +53,15 @@ The app has three tabs at the bottom: **Meetings**, **Receive** and **Settings**
    Logic reports for every request, not from an assumption. *(checked on a Pixel 11 Pro, 26 Nov)*
    A recording without speech ends as **No speech detected**, never as an empty summary.
 4. **Turn on airplane mode** and use **⋮ → Create notes again**: the on-device path keeps working.
-   *(phone check pending)*
+   *(checked on a Pixel 11 Pro, 29 and 30 Nov)*
 5. Turn the network back on. Under the summary, tap **Improve with Gemini (optional)**. **Review
    what you send** shows the conversation text first, with `[PERSON_1]`, `[EMAIL_1]`, `[DATE_1]`
    highlighted instead of names and identifiers, words that might still be names (tap one to
    replace it too), where the text goes and the exact request. Nothing leaves the phone until you
    press **Send once to Gemini**. The answer is put back together on the phone; the label then says
    **Cloud-assisted · Gemini, names replaced**, and **⋮ → Switch to previous notes** brings back
-   the on-device notes. *(phone check pending)*
+   the on-device notes. *(checked on a Pixel 11 Pro with the release build through Play Integrity,
+   29 and 30 Nov)*
 6. **Mark as reviewed**, then **Share summary → Encrypted link → Create link**. Only the summary
    is shared, encrypted on the phone; Firestore stores only ciphertext for seven days. On a second
    phone: **Receive → Scan code** (or **Paste a link**). *(passed on the emulator, sender and

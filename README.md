@@ -20,7 +20,8 @@ would be sent, and the answer is put back together on the phone.
 
 ## Screens
 
-Emulator, debug build, synthetic example meeting (25 Nov 2026). Status: [docs/DONE.md](docs/DONE.md),
+Pixel 11 Pro, release build 1.0.0 (30 Nov 2026). The first four screens show the app with the talk ["UC Berkeley psychologist explains child and AI learning"](https://www.youtube.com/watch?v=UWcahE02L9k) by UC Berkeley, CC BY, played next to the
+phone; the last two are from the emulator with the synthetic example meeting. Status: [docs/DONE.md](docs/DONE.md),
 [docs/PENDING.md](docs/PENDING.md).
 
 | Meetings | Recording | Creating notes |

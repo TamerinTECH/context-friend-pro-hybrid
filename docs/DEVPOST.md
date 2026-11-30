@@ -11,6 +11,12 @@ only with names replaced.
 
 **Platform:** Android
 
+**Video:** VIDEO_URL_HERE (YouTube, public, 2:30, English subtitles)
+
+**Image gallery** (3:2, 1500 × 1000, in [screenshots/devpost/](screenshots/devpost/), upload in this order):
+`1-hero.png`, `2-simple-mode.png`, `3-notes-with-sources.png`, `4-review-what-you-send.png`, `5-offline.png`,
+`6-privacy-log.png`, `7-architecture.png`. Thumbnail: [brand/png/devpost-thumbnail-1200x800.png](brand/png/devpost-thumbnail-1200x800.png).
+
 **Built with (Devpost tags, 23 of 25):** Kotlin, Jetpack Compose, Android, Firebase, Firebase AI Logic, Gemini Nano, Gemini, Vertex AI, AICore, Firebase App Check, Play Integrity API, Firebase Authentication, Cloud Firestore, Firebase Remote Config, whisper.cpp, sherpa-onnx, llama.cpp, Gemma, C++, CMake, libsodium, GitHub Actions, GitHub Pages
 
 ---

@@ -3,6 +3,23 @@
 Hackathon work for #BuildHybridAI 2026. The first commit is disclosed pre-existing code
 (docs/PRE_EXISTING.md); everything listed here was built during the submission period.
 
+## 2026-11-30
+
+- **Release 1.0.0** (build 12) on GitHub, signed with the upload key, with checksums. The landing page's
+  download serves it.
+- **Demo video** (2:30): the release build on the Pixel 11 Pro, filmed with the screen recorder. The phone
+  records a talk by UC Berkeley under CC BY in the Lesson style; script, sources and how it was made are in
+  docs/VIDEO_SCRIPT.md.
+- **Phone run on a fresh install** of the release build (docs/TEST_REPORT.md): 121 s from Finish to Gemini Nano
+  notes for 2:14 of speech (with the screen recorder running), offline notes in 16 s, cloud notes in 18 s
+  through Play Integrity.
+- **Privacy policy** page on the landing site (`site/privacy.html`); the Impressum link goes to the company's
+  legal notice.
+- **Google Play** preparation: docs/PLAY_STORE.md with the listing texts and the answers for the forms;
+  store screenshots in docs/screenshots/play.
+- Screenshots from the Pixel on the landing page and in the README; Devpost gallery images in
+  docs/screenshots/devpost.
+
 ## 2026-11-29
 
 - **Phone test of the release build** (1.0.0 candidate 2, signed, on the Pixel 11 Pro): recording, notes in

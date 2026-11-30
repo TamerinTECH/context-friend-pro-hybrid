@@ -16,9 +16,13 @@ Judging 10–16 Dec; the app and the Firebase project stay free and available un
 - [x] Judge access: Play Integrity. Play Console linked to the Cloud project (28 Nov, "Protected with
       Play → Play Integrity API"); release SHA-256 on the Firebase app; App Check accepts APKs from
       outside Play on devices that meet device integrity (FIREBASE_SETUP.md §4).
-- [ ] Find two people to read the demo script; record the video (VIDEO_SCRIPT.md); upload to
-      YouTube as public with English subtitles.
-- [ ] Review DEVPOST.md, paste it into Devpost, add repo URL, video URL, APK link, platform Android.
+- [x] Demo video cut by the agent on 30 Nov (VIDEO_SCRIPT.md): the phone records a CC BY talk, the narration
+      is a synthetic voice.
+- [ ] Upload the video to YouTube as public with the English subtitle file.
+- [ ] Review DEVPOST.md, paste it into Devpost, add repo URL, video URL, APK link, platform Android, and the
+      seven gallery images from docs/screenshots/devpost/.
+- [ ] Google Play: test track, then production (PLAY_STORE.md). Not needed for the submission.
+- [ ] Delete the App Check debug tokens.
 - [ ] Submit and save a screenshot of the confirmation in `docs/`.
 
 ## Agent (in the repo)
@@ -34,19 +38,20 @@ Judging 10–16 Dec; the app and the Firebase project stay free and available un
 - [x] After Blaze: Firestore TTL deployed (24 Nov, `expiresAt`; Firestore needs up to a day to activate it).
 - [ ] Read back the TTL state as ACTIVE (`gcloud firestore fields ttls list`; needs `gcloud auth login` again).
 - [ ] Decide on App Check enforcement for Firestore (AI Logic is already enforced).
-- [ ] Phone checks on the Pixel (fill in docs/TEST_REPORT.md with real numbers):
-  - [ ] Gemini Nano 4 status, download, notes from the demo meeting; label "Created on this phone · Gemini Nano".
-  - [ ] Offline (airplane mode): does Firebase AI Logic on-device work without network and App Check?
+- [x] Phone checks on the Pixel (docs/TEST_REPORT.md, 26, 29 and 30 Nov):
+  - [x] Gemini Nano 4 status, notes, label "Created on this phone · Gemini Nano".
+  - [x] Offline (airplane mode): Gemini Nano writes notes without network and App Check (29 and 30 Nov).
   - [ ] AICore quota/BUSY behaviour on a 30-minute recording.
-  - [ ] Cloud notes via `eu`: placeholders out, names back; badge IN_CLOUD; audit entry. Emulator
-        reaches AI Logic in `eu` and is refused by App Check (24 Nov); retry after the debug token.
+  - [x] Cloud notes via `eu` with the release build through Play Integrity: placeholders out, names back,
+        "Cloud-assisted", privacy log entry (29 and 30 Nov).
   - [x] Remote Config kill switch → local-only mode (emulator, 24 Nov).
   - [~] Encrypted link: created and opened on the emulator (24 Nov; again through the new Share and Receive
         screens 25 Nov); phone ↔ emulator still to do.
-- [x] Release APK signed, published as a GitHub Release with checksums (1.0.0 candidate 2, 28 Nov).
+- [x] Release APK signed, published as a GitHub Release with checksums (1.0.0, build 12, 30 Nov).
 - [x] Landing page on GitHub Pages (28 Nov): https://tamerintech.github.io/context-friend-pro-hybrid/
-- [ ] README and TESTING.md: remove "(phone check pending)" markers or correct the claims.
-- [ ] Final scan: `git log -p` for keys, tokens, real names; no personal data anywhere.
+- [x] README and TESTING.md: "(phone check pending)" markers replaced by the phone results (30 Nov).
+- [x] Final scan: `git log -p` for keys, tokens, real names (30 Nov, clean). Once more on the last commit.
+- [x] Privacy policy page on the landing site; Google Play guide (PLAY_STORE.md).
 
 ## Judge access (open decision)
 

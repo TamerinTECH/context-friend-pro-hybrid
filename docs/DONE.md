@@ -86,6 +86,19 @@ Based on the design review in [design/](design/README.md):
 - Simple mode (default) and Advanced mode (29 Nov).
 - Release-build phone test (29 Nov): cloud notes through Play Integrity, offline Gemini Nano, encrypted link.
 
+## Submission day (30 Nov)
+
+- Release 1.0.0 (build 12) on GitHub; the landing page download serves it.
+- Phone run on a fresh install of the release build: setup, recording, Gemini Nano notes, offline notes, cloud
+  notes through Play Integrity, encrypted link, privacy log, Simple and Advanced mode ([TEST_REPORT.md](TEST_REPORT.md)).
+- Demo video, 2:30, filmed on the Pixel with a talk by UC Berkeley under CC BY as the recorded lesson
+  ([VIDEO_SCRIPT.md](VIDEO_SCRIPT.md)); English subtitles; YouTube title and description.
+- Devpost gallery images ([screenshots/devpost/](screenshots/devpost/)), Google Play screenshots
+  ([screenshots/play/](screenshots/play/)), Pixel screenshots on the landing page and in the README.
+- Privacy policy page on the landing site; Impressum link to the company's legal notice.
+- Google Play guide with the listing texts and the form answers ([PLAY_STORE.md](PLAY_STORE.md)).
+- History scan for keys, tokens and machine paths: clean.
+
 ## On the Pixel 11 Pro: background notes and recording (26 Nov)
 
 - Notes are made in a background service that starts when a recording ends (normally or interrupted),
