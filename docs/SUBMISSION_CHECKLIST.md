@@ -16,8 +16,8 @@ Judging 10–16 Dec; the app and the Firebase project stay free and available un
 - [x] Judge access: Play Integrity. Play Console linked to the Cloud project (28 Nov, "Protected with
       Play → Play Integrity API"); release SHA-256 on the Firebase app; App Check accepts APKs from
       outside Play on devices that meet device integrity (FIREBASE_SETUP.md §4).
-- [x] Demo video cut by the agent on 30 Nov (VIDEO_SCRIPT.md): the phone records a CC BY talk, the narration
-      is a synthetic voice.
+- [x] Demo video cut by the agent on 30 Nov, 2:05 (VIDEO_SCRIPT.md): the phone records a CC BY talk; the
+      illustrations, the opening animation, the music and the narration voice were made with AI tools.
 - [ ] Upload the video to YouTube as public with the English subtitle file.
 - [x] Devpost draft (30 Nov): story, tags, repository, landing page and APK links, platform Android, the
       answers for the judges, the thumbnail and ten gallery images from docs/screenshots/devpost/. DEVPOST.md

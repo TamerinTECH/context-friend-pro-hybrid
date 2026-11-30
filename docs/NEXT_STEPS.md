@@ -15,8 +15,8 @@ Live now:
 ## Done today
 
 - Release 1.0.0 published; phone run on a fresh install of that build ([TEST_REPORT.md](TEST_REPORT.md)).
-- Demo video cut (2:30) with English subtitles and the YouTube title and description
-  ([VIDEO_SCRIPT.md](VIDEO_SCRIPT.md) says how it was made).
+- Demo video cut (2:05, "Classroom Memory in Your Pocket") with captions in the picture, a subtitle file and
+  the YouTube title and description ([VIDEO_SCRIPT.md](VIDEO_SCRIPT.md) says how it was made).
 - Devpost gallery images, Google Play screenshots, Pixel screenshots on the landing page and in the README.
 - Privacy policy page; Google Play guide ([PLAY_STORE.md](PLAY_STORE.md)).
 - History scanned for keys, tokens and machine paths: clean.

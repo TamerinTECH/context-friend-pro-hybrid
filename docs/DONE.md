@@ -91,8 +91,9 @@ Based on the design review in [design/](design/README.md):
 - Release 1.0.0 (build 12) on GitHub; the landing page download serves it.
 - Phone run on a fresh install of the release build: setup, recording, Gemini Nano notes, offline notes, cloud
   notes through Play Integrity, encrypted link, privacy log, Simple and Advanced mode ([TEST_REPORT.md](TEST_REPORT.md)).
-- Demo video, 2:30, filmed on the Pixel with a talk by UC Berkeley under CC BY as the recorded lesson
-  ([VIDEO_SCRIPT.md](VIDEO_SCRIPT.md)); English subtitles; YouTube title and description.
+- Demo video "Classroom Memory in Your Pocket", 2:05: the app filmed on the Pixel with a talk by UC Berkeley
+  under CC BY as the recorded lesson, framed by illustrated classroom scenes ([VIDEO_SCRIPT.md](VIDEO_SCRIPT.md));
+  captions in the picture and a subtitle file; YouTube title and description. It replaces the first cut (2:30).
 - Devpost gallery images ([screenshots/devpost/](screenshots/devpost/)), Google Play screenshots
   ([screenshots/play/](screenshots/play/)), Pixel screenshots on the landing page and in the README.
 - Devpost draft filled in as "ContextFriend Pro: Classroom Memory in Your Pocket" ([DEVPOST.md](DEVPOST.md) is a

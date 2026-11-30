@@ -7,9 +7,11 @@ Hackathon work for #BuildHybridAI 2026. The first commit is disclosed pre-existi
 
 - **Release 1.0.0** (build 12) on GitHub, signed with the upload key, with checksums. The landing page's
   download serves it.
-- **Demo video** (2:30): the release build on the Pixel 11 Pro, filmed with the screen recorder. The phone
-  records a talk by UC Berkeley under CC BY in the Lesson style; script, sources and how it was made are in
-  docs/VIDEO_SCRIPT.md.
+- **Demo video** (2:05, "Classroom Memory in Your Pocket"): the release build on the Pixel 11 Pro, filmed with
+  the screen recorder, framed by illustrated classroom scenes. The phone records a talk by UC Berkeley under
+  CC BY in the Lesson style. The illustrations, the opening animation, the music and the narration voice were
+  made with AI tools; script, sources and how it was made are in docs/VIDEO_SCRIPT.md. It replaces a first
+  cut of the same day that told the story from the teacher's meetings.
 - **Phone run on a fresh install** of the release build (docs/TEST_REPORT.md): 121 s from Finish to Gemini Nano
   notes for 2:14 of speech (with the screen recorder running), offline notes in 16 s, cloud notes in 18 s
   through Play Integrity.
@@ -21,8 +23,8 @@ Hackathon work for #BuildHybridAI 2026. The first commit is disclosed pre-existi
   docs/screenshots/devpost.
 - **One story everywhere: classroom memory.** The Devpost text, the README and the landing page now lead with
   lessons ("Keep learning after the bell") and treat meetings as the second use. New gallery of ten images
-  and a thumbnail; three illustrations (in class, after the bell, at home) were generated with an image
-  model and are marked as such. docs/DEVPOST.md is a copy of the Devpost form.
+  and a thumbnail in the look of the video; its three illustrations (in class, after the bell, at home)
+  were generated with an image model and are marked as such. docs/DEVPOST.md is a copy of the Devpost form.
 - A fictional lesson script for testers (docs/demo/lesson-water-cycle.md); docs/TESTING.md names the Lesson
   style and the current number of unit tests (106).
 

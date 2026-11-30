@@ -11,7 +11,8 @@ with Gemini Nano on your phone and optional, teacher-approved cloud AI through F
 
 **Platform:** Android
 
-**Video:** VIDEO_URL_HERE (YouTube, public, 2:30, English subtitles)
+**Video:** VIDEO_URL_HERE (YouTube, public, 2:05, English narration with captions in the picture; script in
+[VIDEO_SCRIPT.md](VIDEO_SCRIPT.md))
 
 **"Try it out" links:**
 
@@ -24,9 +25,10 @@ with Gemini Nano on your phone and optional, teacher-approved cloud AI through F
 **Image gallery** (3:2, 1500 × 1000, in [screenshots/devpost/](screenshots/devpost/), in this order):
 `01-hero.png`, `02-after-the-bell.png`, `03-during-class.png`, `04-lesson-summary.png`, `05-teacher-review.png`,
 `06-share-with-class.png`, `07-cloud-review.png`, `08-offline.png`, `09-privacy-log.png`, `10-architecture.png`.
-Every phone screen is a real screenshot of the release build on the Pixel 11 Pro. The three illustrations in
-`02-after-the-bell.png` and the thumbnail ([screenshots/devpost/art/](screenshots/devpost/art/)) were generated
-with an image model and say so on the image.
+Every phone screen is a real screenshot of the release build on the Pixel 11 Pro. The illustrations in
+`02-after-the-bell.png` and the thumbnail ([screenshots/devpost/art/](screenshots/devpost/art/)) are the ones
+of the video; they were generated with an image model, and the gallery image says so. The gallery uses the
+video's fonts and colours.
 
 | # | Caption on Devpost |
 |---|---|
