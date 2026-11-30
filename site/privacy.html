@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy policy · ContextFriend Pro</title>
+<meta name="description" content="What the ContextFriend Pro app and this website do with data: recordings, transcripts and notes stay on the phone; the cloud is used only when you ask.">
+<link rel="icon" href="assets/icon-192.png">
+<style>
+  :root {
+    --primary: #245FD6; --primary-soft: #EAF1FF; --navy: #162E51; --muted: #5F6E83; --bg: #F7F8FA;
+    --surface: #FFFFFF; --line: #E3E8F0; --ok: #1E7F4F; --ok-soft: #E6F4EC; --radius: 20px;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--navy); font: 17px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+  a { color: var(--primary); }
+  .wrap { max-width: 800px; margin: 0 auto; padding: 0 20px; }
+  header { background: rgba(247, 248, 250, .92); border-bottom: 1px solid var(--line); }
+  header .wrap { display: flex; align-items: center; gap: 12px; height: 64px; }
+  header img { width: 34px; height: 34px; }
+  header a.home { display: flex; align-items: center; gap: 12px; color: var(--navy); text-decoration: none; font-weight: 700; font-size: 18px; }
+  header nav { margin-left: auto; font-size: 15px; }
+  h1 { font-size: clamp(30px, 5vw, 42px); line-height: 1.15; margin: 44px 0 8px; letter-spacing: -.01em; }
+  h2 { font-size: 24px; line-height: 1.25; margin: 40px 0 10px; }
+  h3 { font-size: 18px; margin: 22px 0 4px; }
+  p, li { color: #2B3F5E; }
+  .muted { color: var(--muted); font-size: 15px; }
+  .summary { background: var(--ok-soft); border-radius: var(--radius); padding: 20px 24px; margin: 24px 0 8px; }
+  .summary ul { margin: 0; padding-left: 20px; }
+  .summary li { color: var(--navy); }
+  .scroll { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; font-size: 16px; margin: 12px 0; }
+  th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: var(--primary-soft); font-size: 14px; text-transform: uppercase; letter-spacing: .04em; }
+  tr:last-child td { border-bottom: 0; }
+  address { font-style: normal; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; display: inline-block; }
+  footer { padding: 36px 0 48px; color: var(--muted); font-size: 15px; border-top: 1px solid var(--line); margin-top: 48px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="home" href="./"><img src="assets/logo.svg" alt=""> ContextFriend Pro</a>
+    <nav><a href="./">Back to the app page</a></nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1>Privacy policy</h1>
+  <p class="muted">ContextFriend Pro for Android and this website · version of 30 November 2026</p>
+
+  <div class="summary">
+    <ul>
+      <li><b>Recordings, transcripts and notes stay on your phone</b>, encrypted. We cannot see them.</li>
+      <li>No account, no ads, no analytics, no tracking, no crash reports sent to us.</li>
+      <li>The cloud is used only when you ask for it. Names and other identifiers are replaced on the phone first, and you see the exact text before anything is sent.</li>
+      <li>An encrypted link stores only ciphertext on a server in the EU, for 7 days. The key is in the link, not on the server.</li>
+    </ul>
+  </div>
+
+  <h2>1. Who is responsible</h2>
+  <address>
+    TamerinTECH GmbH<br>
+    Seestr. 19<br>
+    83727 Schliersee<br>
+    Germany
+  </address>
+  <p>Contact for privacy questions: the e-mail address and telephone number in our
+    <a href="https://www.tamerin.tech/imprint">legal notice (Impressum)</a>.</p>
+  <p>TamerinTECH GmbH is the controller for the data described in sections 3 and 4. <b>You are responsible for the
+    conversations you record.</b> If you record for a school, a practice or another organisation, that organisation is
+    usually the controller for the recording, the transcript and the notes. Tell everyone in the room before you
+    record, and follow the rules that apply to you. The app asks you to confirm this before each recording.</p>
+
+  <h2>2. What stays on your phone</h2>
+  <p>The app works on the phone. The following data is created and stored there, and is not sent to us or to
+    anyone else unless you start one of the actions in section 3:</p>
+  <ul>
+    <li><b>Audio</b> from the microphone, while you record.</li>
+    <li><b>Transcripts</b> and the separation of speakers, made by speech models that run on the phone.</li>
+    <li><b>Notes</b>, written on the phone by Gemini Nano (through Android AICore) or by the ContextFriend engine (Gemma).</li>
+    <li><b>Voice profiles</b>, only if you create them, to recognise a speaker again in a later meeting.</li>
+    <li>Your list of <b>names to protect</b>, your settings, and the <b>privacy log</b>. The log records where each
+      AI step ran, which model and how many requests. It never contains what was said.</li>
+  </ul>
+  <p>All of this is stored encrypted (AES-GCM, with a key protected by the Android Keystore) and is excluded from
+    Android backup and device transfer. You can delete the audio of a meeting, a whole meeting or a voice profile
+    in the app at any time. Uninstalling the app deletes everything.</p>
+
+  <h3>Permissions</h3>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Permission</th><th>Used for</th></tr></thead>
+    <tbody>
+      <tr><td>Microphone</td><td>Recording a conversation after you tap record. A notification is visible for as long as the recording runs.</td></tr>
+      <tr><td>Camera</td><td>Scanning a QR code to receive notes from another phone. No photos or videos are stored.</td></tr>
+      <tr><td>Bluetooth</td><td>Sending notes directly to a phone next to you. Not used for location.</td></tr>
+      <tr><td>Notifications</td><td>Showing that a recording is running and how far the notes are.</td></tr>
+      <tr><td>Internet</td><td>Downloading the models once, and the optional functions in section 3.</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>3. When data leaves your phone</h2>
+  <p>Only in the cases below, and each one starts with something you do.</p>
+
+  <h3>3.1 Downloading the models</h3>
+  <p>When you tap "Get this phone ready", the app downloads the speech and speaker models from Hugging Face
+    (Hugging Face, Inc., USA) and GitHub (GitHub, Inc., USA). If you choose the ContextFriend engine, it also
+    downloads the Gemma model from Hugging Face. These services receive your IP address and the technical data of
+    an ordinary download. No meeting data is sent.</p>
+
+  <h3>3.2 "Improve with Gemini" (optional, one meeting at a time)</h3>
+  <p>If you ask for improved notes, the phone first replaces names, e-mail addresses, telephone numbers, dates,
+    addresses, links, ID numbers and school names with placeholders such as [PERSON_1]. The app shows you the exact
+    text. Only after you confirm is this text sent to Google's Gemini model through Firebase AI Logic (Vertex AI),
+    in the EU. The answer comes back with placeholders, and the phone puts the real names back. The list that
+    connects placeholders and names never leaves the phone and is discarded after the request.</p>
+  <p>We do not store the text or the answer on any server. Google processes them on our behalf to answer the
+    request. The replacement is a safeguard and can miss an unusual name, which is why you see the text first.
+    Audio is never sent.</p>
+
+  <h3>3.3 Encrypted link (optional)</h3>
+  <p>If you share notes as an encrypted link, the phone encrypts the notes (XChaCha20-Poly1305) and stores the
+    ciphertext in Google Cloud Firestore in the EU. The key is only in the link or QR code that you pass on, so
+    neither we nor Google can read the notes. The ciphertext is deleted automatically after its 7 days have
+    passed (the deletion can take up to a day), and you can delete a link earlier in the app. Only the text of
+    the notes is shared: never the audio, the transcript or voice profiles.</p>
+
+  <h3>3.4 Technical data for the two cloud functions</h3>
+  <p>To protect these functions from misuse, the app uses the following Firebase services of Google:</p>
+  <ul>
+    <li><b>Anonymous sign-in</b> (Firebase Authentication): a random identifier for this installation. No name, no
+      e-mail address, no telephone number.</li>
+    <li><b>App Check with Play Integrity</b>: Google checks that the request comes from a genuine copy of the app
+      on a genuine Android device.</li>
+    <li><b>Remote Config</b>: the app fetches a few settings from us, for example model names and a switch that
+      turns the cloud functions off for everyone. It uses a Firebase installation identifier for this.</li>
+  </ul>
+  <p>As with every internet connection, Google's servers process your IP address. We do not use Google Analytics
+    or advertising identifiers, and we do not combine these identifiers with anything else.</p>
+
+  <h3>3.5 Phone to phone, and other apps</h3>
+  <p>Notes sent directly to a phone next to you (QR code, Bluetooth or the local network) are encrypted end to
+    end and pass through no server. If you share a summary through another app (for example e-mail or a
+    messenger), that app receives the text and its own privacy rules apply.</p>
+
+  <h2>4. This website</h2>
+  <p>This website is hosted on GitHub Pages, and the app file is downloaded from GitHub (GitHub, Inc., USA). GitHub
+    processes your IP address and the technical data of the request in its server logs. The website sets no
+    cookies and uses no analytics, no fonts from other servers and no embedded content.</p>
+
+  <h2>5. Purposes and legal bases (GDPR)</h2>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Processing</th><th>Legal basis</th></tr></thead>
+    <tbody>
+      <tr><td>Providing the functions you start: model downloads, improved notes, encrypted links</td><td>Art. 6(1)(b) GDPR, and your consent for each "Improve with Gemini" request, Art. 6(1)(a)</td></tr>
+      <tr><td>Protecting the cloud functions from misuse (anonymous sign-in, App Check, Remote Config)</td><td>Art. 6(1)(f) GDPR: our legitimate interest in a secure service</td></tr>
+      <tr><td>Delivering this website</td><td>Art. 6(1)(f) GDPR: our legitimate interest in offering the app</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>6. Recipients and transfers outside the EU</h2>
+  <p>We use Google (Google Ireland Limited and Google Cloud EMEA Limited, Ireland) for Firebase and Vertex AI as a
+    processor. Improved notes are processed and encrypted links are stored in the EU. Google, GitHub and Hugging
+    Face are companies of US groups, so technical data such as IP addresses may also be processed in the USA,
+    on the basis of the EU–US Data Privacy Framework or the EU standard contractual clauses. We do not sell data
+    and we share nothing with advertisers.</p>
+
+  <h2>7. How long data is kept</h2>
+  <ul>
+    <li>Data on your phone: until you delete it or uninstall the app.</li>
+    <li>Encrypted links: 7 days, or until you delete the link.</li>
+    <li>Text sent for improved notes: not stored by us.</li>
+    <li>The anonymous sign-in identifier: until you uninstall the app or clear its data; we remove unused
+      identifiers from time to time.</li>
+  </ul>
+
+  <h2>8. Children</h2>
+  <p>The app is made for adults who work with children and families: teachers, school staff and similar
+    professions. It is not directed at children, and children should not use it.</p>
+
+  <h2>9. Your rights</h2>
+  <p>Under the GDPR you have the right of access, rectification, erasure, restriction of processing and data
+    portability, the right to object, and the right to withdraw a consent for the future. Because the app has no
+    account and we receive no meeting data, we usually cannot connect any data to you; what the app stores, you
+    control on your phone. You can also complain to a data protection authority, for example the Bavarian Data
+    Protection Authority for the private sector (Bayerisches Landesamt für Datenschutzaufsicht, Ansbach).</p>
+
+  <h2>10. Changes</h2>
+  <p>If the app changes in a way that affects this policy, we update this page and its date. The app is open
+    source: you can read what it does in the
+    <a href="https://github.com/TamerinTECH/context-friend-pro-hybrid">repository</a>, including the
+    <a href="https://github.com/TamerinTECH/context-friend-pro-hybrid/blob/main/docs/HYBRID_ARCHITECTURE.md">hybrid architecture</a>
+    and the <a href="https://github.com/TamerinTECH/context-friend-pro-hybrid/blob/main/docs/PRIVACY_AND_THREAT_MODEL.md">privacy and threat model</a>.</p>
+</main>
+
+<footer>
+  <div class="wrap">© 2026 TamerinTECH GmbH · <a href="./">ContextFriend Pro</a> · <a href="https://www.tamerin.tech/imprint">Impressum</a></div>
+</footer>
+</body>
+</html>
