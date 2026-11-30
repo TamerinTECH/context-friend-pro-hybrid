@@ -61,6 +61,7 @@ Settings → Privacy). It was checked on the emulator, not yet on the Pixel.
 | **Ron** | Play Console: replace build 12 with `ContextFriendPro-1.0.1-build13.aab` (handover folder, `play\`), update the Data safety form, paste the new listing texts and the seven screenshots: [PLAY_STORE.md](PLAY_STORE.md) |
 | **Ron** | After the first upload: the Play app signing SHA-256 into the Firebase Android app |
 | **Ron** | Read the privacy policy page once: it now has section 3.5 about the usage statistics |
+| **Ron** | To see the numbers: `gcloud auth login` once, then `python tools/usage_report.py` (or the Firebase console → Firestore → `installs`) |
 | Agent | Build 13 on the Pixel when it is on USB: one full recording with notes |
 | Agent | When the app is live on Google Play: the link on the landing page and in the README |
 

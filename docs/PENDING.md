@@ -71,8 +71,9 @@ From the design review ([design/README.md](design/README.md)), deliberately left
 - Run build 13 on the Pixel: a full recording with notes, so that the counters for minutes and notes are used
   on a real phone; the new texts in German and Hebrew.
 - Look at one `installs` document in the Firebase console and compare it with the list in the privacy policy.
-- A small report over the `installs` collection (installations, active in the last 7 and 30 days, recordings,
-  minutes), once `gcloud auth login` works again or a service account exists.
+- Run `python tools/usage_report.py` once after `gcloud auth login`: it prints installations, active
+  installations, recordings, minutes and notes from the `installs` collection. It was checked with a sample in
+  the stored format, not yet against the live database.
 - The pre-ticked box is Ron's decision of 30 Nov. Under EU rules a pre-ticked box does not count as consent;
   the privacy policy therefore names legitimate interest. An unticked box is one line in `Welcome.kt`.
 
